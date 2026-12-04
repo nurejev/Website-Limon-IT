@@ -330,6 +330,8 @@
     .cv-role{margin:.5rem 0 0; letter-spacing:.32em; text-transform:uppercase; font-weight:700; color:#1e4729}
     .cv-role::after{content:""; display:block; width:90px; height:3px; background:#f2c94c; margin-top:.7rem}
     .cv-logo{width:96px; height:auto}
+    .cv-mphoto{display:none}
+    .cv-id{flex:1; min-width:0}
     .cv-h{display:flex; align-items:center; gap:.7rem; margin:1.8rem 0 .8rem; font-size:1.25rem; text-transform:uppercase; letter-spacing:.04em; color:#12331f}
     .cv-h::after{content:""; flex:1; height:2px; background:#1e4729; opacity:.6}
     .cv-hico{width:38px; height:38px; padding:8px; border-radius:50%; background:#1e4729; fill:#f7d65a; flex-shrink:0}
@@ -353,12 +355,17 @@
     .exp h4{margin:0 0 .2rem; color:#1e4729; font-size:.95rem}
     .exp ul{margin:0; padding-left:1.1rem; color:#33523d; font-size:.86rem}
     .cv-note{margin:1.4rem 0 0; color:#5f7a67; font-size:.8rem}
-    @media (max-width:900px){
+    @media screen and (max-width:900px){
       .cv{grid-template-columns:1fr}
-      .cv-photo{max-width:140px}
-      .cv-side{display:grid; grid-template-columns:1fr; }
+      .cv-main{order:1}
+      .cv-side{order:2}
+      .cv-side .cv-photo{display:none}
+      .cv-side .side-h:first-of-type{margin-top:0}
+      .cv-mphoto{display:block; width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--lemon); flex-shrink:0}
+      .cv-top{align-items:center; justify-content:flex-start}
+      .cv-logo{display:none}
     }
-    @media (max-width:600px){
+    @media screen and (max-width:600px){
       .cv-main{padding:1.3rem 1.1rem}
       .job{grid-template-columns:1fr; gap:.1rem}
       .job-when{padding-left:1.1rem}
@@ -375,7 +382,9 @@
       .cv{grid-template-columns:60mm 1fr; border:0; border-radius:0; box-shadow:none; overflow:visible}
       .cv-side{display:block !important; padding:9mm 6mm}
       .cv-photo{max-width:none}
-      .cv-main{padding:9mm 9mm}
+      .cv-main, .cv-side{-webkit-box-decoration-break:clone; box-decoration-break:clone}
+      .cv-main{padding:12mm 10mm}
+      .cv-side{padding:12mm 6mm !important}
       .cv-h{margin:1.2rem 0 .6rem}
       .cv-side{-webkit-print-color-adjust:exact; print-color-adjust:exact}
       .cv-hico,.job-body::before{-webkit-print-color-adjust:exact; print-color-adjust:exact}
@@ -418,7 +427,7 @@
     <section class="section cv-wrap">
       <div class="container">
         <div class="cv-actions no-print">
-          <button class="btn btn-primary" onclick="window.print()"><span class="nl">Opslaan als pdf</span><span class="en">Save as PDF</span></button>
+          <a class="btn btn-primary" href="assets/cv/CV-Mihai-Monte.pdf" download><span class="nl">Download als pdf</span><span class="en">Download as PDF</span></a>
           <a class="btn btn-ghost" href="index.html#contact"><span class="nl">Neem contact op</span><span class="en">Get in touch</span></a>
         </div>
         <article class="cv">
@@ -439,7 +448,8 @@
           </aside>
           <div class="cv-main">
             <div class="cv-top">
-              <div>
+              <img class="cv-mphoto" src="assets/cv/mihai-monte.jpg" alt="" width="600" height="600">
+              <div class="cv-id">
                 <h1 class="cv-name">Mihai Monte</h1>
                 <p class="cv-role">Microsoft Security Consultant</p>
               </div>
