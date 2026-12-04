@@ -296,6 +296,32 @@
     .tool-list .project span{color:var(--ink-2); font-size:.95rem}
     .foot a.foot-link{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
     .foot a.foot-link:hover{color:var(--accent)}
+
+    /* ============ Baselines ============ */
+    .baselines .cards{grid-template-columns:repeat(4,1fr)}
+    .baselines .card ul{margin-top:.6rem}
+    .baseline-outro{margin-top:1.4rem}
+    .baseline-cta{margin-top:1rem}
+    .baseline-credit{font-size:.85rem; color:var(--muted); margin-top:1.6rem; max-width:62rem; overflow-wrap:anywhere}
+    .nav-links a{white-space:nowrap}
+    .brand{white-space:nowrap}
+    @media (max-width:1280px) and (min-width:901px){
+      .nav-links a{padding-left:.5rem; padding-right:.5rem; font-size:.9rem}
+    }
+    @media (max-width:1200px) and (min-width:901px){
+      .brand .wordmark{display:none}
+    }
+    @media (max-width:1180px) and (min-width:901px){
+      .baselines .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:900px){
+      .baselines .cards{grid-template-columns:1fr}
+    }
+    @media (min-width:601px) and (max-width:900px){
+      .baselines .cards{grid-template-columns:repeat(2,1fr)}
+      .baselines .cards .card{display:block}
+      .baselines .cards .card img{width:72px; height:72px; margin-bottom:.6rem}
+    }
   </style>
 </head>
 <body>
@@ -313,6 +339,7 @@
           <li><a href="#hero"><span class="nl">Home</span><span class="en">Home</span></a></li>
           <li><a href="#frameworks">Compliance</a></li>
           <li><a href="#diensten"><span class="nl">Diensten</span><span class="en">Services</span></a></li>
+          <li><a href="#baselines">Baselines</a></li>
           <li><a href="#werkwijze"><span class="nl">Werkwijze</span><span class="en">Approach</span></a></li>
           <li><a href="#projecten"><span class="nl">Projecten</span><span class="en">Projects</span></a></li>
           <li><a href="#tools">Tools</a></li>
@@ -396,7 +423,7 @@
               <li><span class="nl">Conditional Access-beleid</span><span class="en">Conditional Access policies</span></li>
               <li><span class="nl">Multi-factor authenticatie (MFA)</span><span class="en">Multi-factor authentication (MFA)</span></li>
               <li>Passwordless authentication</li>
-              <li>Secure Service Edge (SSE)</li>
+              <li>Global Secure Access</li>
               <li>Privileged Identity Management (PIM)</li>
               <li><span class="nl">Entra ID-hardening</span><span class="en">Entra ID hardening</span></li>
             </ul>
@@ -527,6 +554,96 @@
 
     <!-- ============ Projects ============ -->
     <!-- ============ Werkwijze ============ -->
+
+    <!-- ============ Baselines ============ -->
+    <section id="baselines" class="section baselines">
+      <div class="container">
+        <span class="eyebrow"><span class="nl">Onze baselines</span><span class="en">Our baselines</span></span>
+        <h2><span class="nl">E&eacute;n vaste, geteste inrichting per onderdeel van Microsoft 365</span><span class="en">One fixed, tested configuration per Microsoft 365 component</span></h2>
+        <p class="nl">Een baseline is onze standaardinrichting van &eacute;&eacute;n onderdeel van Microsoft 365, zoals aanmelden, beheerdersrechten of e-mail. Wij werken met vijftien baselines die op elkaar zijn afgestemd. Wij rollen ze in een vaste volgorde uit en controleren uw inrichting daarna met een script. Van bijna elke baseline zijn er twee varianten: <strong>SMB</strong> voor organisaties met Microsoft 365 Business Premium, en <strong>MKB+</strong> voor grotere organisaties of organisaties met strengere eisen.</p>
+        <p class="en">A baseline is our standard configuration of one Microsoft 365 component, such as sign-in, admin rights or email. We work with fifteen baselines that are aligned with each other. We roll them out in a fixed order and then check your configuration with a script. Almost every baseline comes in two variants: <strong>SMB</strong> for organisations with Microsoft 365 Business Premium, and <strong>MKB+</strong> for larger organisations or organisations with stricter requirements.</p>
+        <div class="cards">
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/werkwijze-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/werkwijze-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Fundament</span><span class="en">Foundation</span></span>
+            <h3><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></h3>
+            <p class="nl">Legt het fundament van uw tenant: noodaccounts, beheeraccounts, DNS en de instellingen zonder eigen baseline. Bepaalt ook de volgorde van alle baselines.</p>
+            <p class="en">Lays the foundation of your tenant: emergency access accounts, admin accounts, DNS and the settings without a baseline of their own. Also sets the order of all baselines.</p>
+            <ul><li><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/zero-trust-entra-id-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/zero-trust-entra-id-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Identiteit</span><span class="en">Identity</span></span>
+            <h3><span class="nl">Aanmelden en beheerrechten</span><span class="en">Sign-in and admin rights</span></h3>
+            <p class="nl">Bepaalt wie zich mag aanmelden en onder welke voorwaarden. Beheerders krijgen hun rechten alleen tijdelijk en per taak. Rechten en gastgebruikers worden periodiek beoordeeld.</p>
+            <p class="en">Decides who may sign in and under which conditions. Admins get their rights only temporarily and per task. Rights and guest users are reviewed periodically.</p>
+            <ul><li>Conditional Access</li><li>PIM-Buddy</li><li>Access Review</li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/defender-xdr-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/defender-xdr-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Apparaten</span><span class="en">Devices</span></span>
+            <h3><span class="nl">Werkplekken en servers</span><span class="en">Workplaces and servers</span></h3>
+            <p class="nl">Richt Windows-apparaten, Macs en Cloud PC's in, inclusief Defender for Endpoint, en beschermt werkapps op eigen telefoons. Beveiligt ook uw Windows- en Linux-servers.</p>
+            <p class="en">Configures Windows devices, Macs and Cloud PCs, including Defender for Endpoint, and protects work apps on personal phones. Also secures your Windows and Linux servers.</p>
+            <ul><li>Intune (Windows, macOS, BYOD)</li><li>Defender for Servers</li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/contact-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/contact-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Mail en samenwerken</span><span class="en">Mail &amp; collaboration</span></span>
+            <h3><span class="nl">E-mail, Teams en bestanden</span><span class="en">Email, Teams and files</span></h3>
+            <p class="nl">Beschermt e-mail, Teams en bestanden tegen phishing, spam en malware.</p>
+            <p class="en">Protects email, Teams and files against phishing, spam and malware.</p>
+            <ul><li>Defender for Office 365</li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/cis-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/cis-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Netwerk</span><span class="en">Network</span></span>
+            <h3><span class="nl">Compliant netwerk</span><span class="en">Compliant network</span></h3>
+            <p class="nl">Stuurt het Microsoft-verkeer via het netwerk van Microsoft. Een gestolen token werkt dan niet buiten het netwerk van uw organisatie.</p>
+            <p class="en">Routes Microsoft traffic through Microsoft's network. A stolen token then no longer works outside your organisation's network.</p>
+            <ul><li>Global Secure Access</li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/purview-data-compliance-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/purview-data-compliance-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Gegevens</span><span class="en">Data</span></span>
+            <h3><span class="nl">Labelen, lekken voorkomen, bewaren</span><span class="en">Label, prevent leaks, retain</span></h3>
+            <p class="nl">Labelt documenten naar gevoeligheid, voorkomt dat gevoelige gegevens weglekken via e-mail, Teams of de werkplek, en legt vast hoe lang gegevens bewaard blijven.</p>
+            <p class="en">Labels documents by sensitivity, prevents sensitive data from leaking via email, Teams or the workplace, and sets how long data is retained.</p>
+            <ul><li>Information Protection</li><li>Data Loss Prevention</li><li>Endpoint DLP</li><li>Data Retention</li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/security-monitoring-response-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/security-monitoring-response-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Detectie en respons</span><span class="en">Detection &amp; response</span></span>
+            <h3><span class="nl">Logboeken en incidenten</span><span class="en">Logs and incidents</span></h3>
+            <p class="nl">Bewaart de belangrijkste logboeken twaalf maanden en bereidt uw tenant voor op een beveiligingsincident.</p>
+            <p class="en">Keeps the most important logs for twelve months and prepares your tenant for a security incident.</p>
+            <ul><li>Sentinel</li><li><span class="nl">Incidentrespons</span><span class="en">Incident response</span></li></ul>
+          </article>
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/security-assessment-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/security-assessment-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Toetsen</span><span class="en">Assess</span></span>
+            <h3><span class="nl">Hoe veilig is uw tenant?</span><span class="en">How secure is your tenant?</span></h3>
+            <p class="nl">Meet hoe veilig uw tenant is ingericht, met alleen leesrechten. Per bevinding ziet u welke baseline die oplost.</p>
+            <p class="en">Measures how securely your tenant is configured, with read-only access. For each finding you see which baseline resolves it.</p>
+            <ul><li>Security Assessment</li></ul>
+          </article>
+        </div>
+        <p class="nl baseline-outro">Bij elke baseline hoort een beschrijving, een projectvoorstel en een decharge waarmee u de uitrol goedkeurt. Vraag gerust welke baselines bij uw organisatie passen.</p>
+        <p class="en baseline-outro">Every baseline comes with a description, a project proposal and a sign-off document with which you approve the rollout. Feel free to ask which baselines suit your organisation.</p>
+        <div class="baseline-cta"><a class="btn btn-primary" href="#contact"><span class="nl">Bespreek welke baselines bij u passen &rarr;</span><span class="en">Discuss which baselines suit you &rarr;</span></a></div>
+        <p class="nl baseline-credit">Een deel van onze baselines bouwt voort op openbare communitybaselines. De Conditional Access-baseline MKB+ (Joey Verlinden+) is gebaseerd op de <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline van Joey Verlinden</a> (MIT-licentie). De Intune-baselines voor Windows en macOS bouwen voort op <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Onze toevoegingen, de manier van uitrollen en de documentatie zijn van Limon-IT.</p>
+        <p class="en baseline-credit">Some of our baselines build on public community baselines. The Conditional Access baseline MKB+ (Joey Verlinden+) is based on the <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline by Joey Verlinden</a> (MIT licence). The Intune baselines for Windows and macOS build on <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Our additions, the rollout method and the documentation belong to Limon-IT.</p>
+      </div>
+    </section>
+
     <section id="werkwijze" class="section">
       <div class="container">
         <span class="eyebrow"><span class="nl">Onze werkwijze</span><span class="en">How we work</span></span>
@@ -617,8 +734,8 @@
           <div class="partner-cards">
             <article class="card">
               <h3>CloudFellows</h3>
-              <p class="nl">Voor onze design- en implementatieconfiguraties maken wij gebruik van de frameworks en baselines van CloudFellows. Kijk ook eens op <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
-              <p class="en">For our design and implementation configurations we build on the frameworks and baselines of CloudFellows. Also visit <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
+              <p class="nl">CloudFellows levert onze baselines onder eigen naam aan haar klanten. Limon-IT ontwikkelt en onderhoudt de baselines. Kijk ook eens op <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
+              <p class="en">CloudFellows delivers our baselines to its customers under its own name. Limon-IT develops and maintains the baselines. Also visit <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
             </article>
             <article class="card">
               <h3>Senior IT Consultancy</h3>
@@ -632,8 +749,8 @@
             </article>
             <article class="card">
               <h3><span class="nl">ZZP-netwerk</span><span class="en">Freelance network</span></h3>
-              <p class="nl">Om de groeiende vraag naar Microsoft Cloud-specialisten te vervullen werken wij veel samen met een groep zzp'ers (Cloud Fellows) om de vraag in deze krappe arbeidsmarkt te vervullen.</p>
-              <p class="en">To meet the growing demand for Microsoft Cloud specialists we frequently collaborate with a group of freelancers (Cloud Fellows) to fulfil demand in this tight labour market.</p>
+              <p class="nl">Om de groeiende vraag naar Microsoft Cloud-specialisten te vervullen werken wij veel samen met een groep zzp'ers om de vraag in deze krappe arbeidsmarkt te vervullen.</p>
+              <p class="en">To meet the growing demand for Microsoft Cloud specialists we frequently collaborate with a group of freelancers to fulfil demand in this tight labour market.</p>
             </article>
           </div>
         </div>
