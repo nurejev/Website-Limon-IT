@@ -310,9 +310,6 @@
     @media (max-width:1280px) and (min-width:901px){
       .nav-links a{padding-left:.5rem; padding-right:.5rem; font-size:.9rem}
     }
-    @media (max-width:1200px) and (min-width:901px){
-      .brand .wordmark{display:none}
-    }
     @media (max-width:1180px) and (min-width:901px){
       .baselines .cards{grid-template-columns:repeat(2,1fr)}
     }
@@ -324,6 +321,17 @@
       .baselines .cards .card{display:block}
       .baselines .cards .card img{width:72px; height:72px; margin-bottom:.6rem}
     }
+    /* ============ Menu past niet: hamburger (ook op brede schermen) ============ */
+    .brand{flex-shrink:0}
+    @media (min-width:901px){ .nav-links a{padding-left:.6rem; padding-right:.6rem} }
+    @media (min-width:901px) and (max-width:1440px){ .nav-links a{font-size:.9rem} }
+    html.nav-compact .nav-links{
+      display:none; position:absolute; top:70px; left:1rem; right:1rem;
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      flex-direction:column; align-items:stretch; padding:.6rem; box-shadow:var(--shadow);
+    }
+    html.nav-compact nav.open .nav-links{display:flex}
+    html.nav-compact .hamburger{display:inline-flex}
   </style>
 </head>
 <body>
@@ -922,6 +930,19 @@
     spySecs.forEach(s => spy.observe(s));
 
     // ---------- Mobile nav ----------
+    function fitNav(){
+      var d=document.documentElement, br=document.querySelector('.brand'),
+          ul=document.querySelector('.nav-links'), act=document.querySelector('.nav-actions');
+      if(!br||!ul||!act) return;
+      d.classList.remove('nav-compact');
+      if(getComputedStyle(ul).display==='none') return;
+      var b=br.getBoundingClientRect(), u=ul.getBoundingClientRect(), a=act.getBoundingClientRect();
+      if(u.left<b.right+8 || u.right>a.left-8 || a.right>d.clientWidth-4 || ul.scrollWidth>ul.clientWidth+1) d.classList.add('nav-compact');
+    }
+    window.addEventListener('resize', fitNav);
+    window.addEventListener('load', fitNav);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitNav);
+    fitNav();
     function toggleNav(){
       const nav = document.getElementById('site-nav');
       const open = nav.classList.toggle('open');
