@@ -145,7 +145,7 @@
 
     /* ============ Frameworks ============ */
     .frameworks{background:var(--bg-2)}
-    .chips{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.5rem}
+    .chips{display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; margin-top:1.5rem}
     .chip-card{
       background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
       padding:1.2rem 1.3rem; box-shadow:var(--shadow);
@@ -297,6 +297,8 @@
     .foot a.foot-link{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
     .foot a.foot-link:hover{color:var(--accent)}
 
+    @media (min-width:901px){ #diensten .cards{grid-template-columns:repeat(2,1fr)} }
+    @media (min-width:901px) and (max-width:1180px){ .chips{grid-template-columns:repeat(3,1fr)} }
     /* ============ Baselines ============ */
     .baselines .cards{grid-template-columns:repeat(4,1fr)}
     .baselines .card ul{margin-top:.6rem}
@@ -389,13 +391,14 @@
           <span class="nl">Wij kennen de eisen. U krijgt de bewijzen.</span>
           <span class="en">We know the requirements. You get the evidence.</span>
         </h2>
-        <p class="nl">Van Zero Trust-architectuur tot CIS-benchmarks, Essential 8 en de AVG. Wij begeleiden u gestructureerd naar het doel.</p>
-        <p class="en">From Zero Trust architecture to CIS benchmarks, Essential 8 and the GDPR. We guide you to the goal, step by step.</p>
+        <p class="nl">Van Zero Trust-architectuur tot CIS-benchmarks, Essential 8, de AVG en NIS2. Wij begeleiden u gestructureerd naar het doel.</p>
+        <p class="en">From Zero Trust architecture to CIS benchmarks, Essential 8, the GDPR and NIS2. We guide you to the goal, step by step.</p>
         <div class="chips">
           <div class="chip-card"><strong>Zero Trust</strong><span class="nl">Nooit vertrouwen, altijd verifiëren: elke gebruiker, elk apparaat en elke sessie wordt expliciet gecontroleerd, volgens Microsoft best practices.</span><span class="en">Never trust, always verify: every user, device and session is explicitly validated, following Microsoft best practices.</span></div>
           <div class="chip-card"><strong>CIS</strong><span class="nl">Wereldwijd erkende benchmarks van het Center for Internet Security: concrete, meetbare beveiligingsinstellingen voor uw Microsoft 365-omgeving.</span><span class="en">Globally recognized benchmarks from the Center for Internet Security: concrete, measurable security settings for your Microsoft 365 environment.</span></div>
           <div class="chip-card"><strong>Essential 8</strong><span class="nl">Acht bewezen mitigatiestrategieën van het Australian Cyber Security Centre (ACSC) die de meest voorkomende aanvallen voorkomen en de impact ervan beperken.</span><span class="en">Eight proven mitigation strategies from the Australian Cyber Security Centre (ACSC) that prevent the most common attacks and limit their impact.</span></div>
           <div class="chip-card"><strong>AVG / GDPR</strong><span class="nl">Europese privacywetgeving: wij richten uw tenant zó in dat persoonsgegevens aantoonbaar beschermd zijn en compliant worden verwerkt.</span><span class="en">European privacy law: we configure your tenant so personal data is demonstrably protected and processed in compliance.</span></div>
+          <div class="chip-card"><strong>NIS2 / Cbw</strong><span class="nl">Sinds 15 augustus 2026 geldt de Cyberbeveiligingswet. Ook leveranciers moeten dan aantonen dat hun beveiliging op orde is. Wij helpen u met dat ketenbewijs.</span><span class="en">The Dutch Cybersecurity Act (Cbw, NIS2) has applied since 15 August 2026. Suppliers must also show that their security is in order. We help you build that supply-chain evidence.</span></div>
         </div>
       </div>
     </section>
@@ -413,35 +416,18 @@
 
         <div class="cards">
           <article class="card">
-            <img class="icon-dark" src="assets/icons/zero-trust-entra-id-dark.svg?v=10" alt="Zero Trust identity security" />
-            <img class="icon-light" src="assets/icons/zero-trust-entra-id-light.svg?v=10" alt="Zero Trust identity security" />
-            <span class="tag"><span class="nl">Identiteit &amp; toegang</span><span class="en">Identity &amp; access</span></span>
-            <h3><span class="nl">Zero Trust-toegangscontrole</span><span class="en">Zero Trust access control</span></h3>
-            <p class="nl">Geen blind vertrouwen meer. Elke toegang wordt gecontroleerd, op kantoor, thuis of onderweg.</p>
-            <p class="en">No more blind trust. Every access is verified, in the office, at home or on the road.</p>
+            <img class="icon-dark" src="assets/icons/zero-trust-entra-id-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/zero-trust-entra-id-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Ontwerp &amp; uitrol</span><span class="en">Design &amp; rollout</span></span>
+            <h3><span class="nl">Microsoft 365 beveiligen met onze baselines</span><span class="en">Securing Microsoft 365 with our baselines</span></h3>
+            <p class="nl">Wij richten identiteit, apparaten, e-mail, netwerk en gegevens in volgens Zero Trust, met onze geteste baselines. Welke baselines er zijn, leest u <a href="#baselines">hieronder</a>.</p>
+            <p class="en">We configure identity, devices, email, network and data following Zero Trust, using our tested baselines. You can read which baselines there are <a href="#baselines">below</a>.</p>
             <ul>
-              <li><span class="nl">Conditional Access-beleid</span><span class="en">Conditional Access policies</span></li>
-              <li><span class="nl">Multi-factor authenticatie (MFA)</span><span class="en">Multi-factor authentication (MFA)</span></li>
-              <li>Passwordless authentication</li>
-              <li>Global Secure Access</li>
-              <li>Privileged Identity Management (PIM)</li>
-              <li><span class="nl">Entra ID-hardening</span><span class="en">Entra ID hardening</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/defender-xdr-dark.svg?v=10" alt="Microsoft Defender Suite" />
-            <img class="icon-light" src="assets/icons/defender-xdr-light.svg?v=10" alt="Microsoft Defender Suite" />
-            <span class="tag">Defender XDR</span>
-            <h3>Microsoft Defender Suite</h3>
-            <p class="nl">Uw apparaten, e-mail en clouddiensten worden actief bewaakt en beschermd, automatisch en 24/7.</p>
-            <p class="en">Your devices, email and cloud services are actively monitored and protected, automatically, around the clock.</p>
-            <ul>
-              <li>Defender for Endpoint (Windows &amp; macOS)</li>
-              <li>Defender for Office 365</li>
-              <li>Defender for Identity</li>
-              <li>Defender for Cloud Apps</li>
-              <li><span class="nl">Attack Surface Reduction-regels</span><span class="en">Attack Surface Reduction rules</span></li>
+              <li><span class="nl">Ontwerp afgestemd op uw licenties (SMB of MKB+)</span><span class="en">Design matched to your licences (SMB or MKB+)</span></li>
+              <li><span class="nl">Uitrol in een vaste volgorde, eerst bij testgroepen</span><span class="en">Rollout in a fixed order, test groups first</span></li>
+              <li><span class="nl">Controle van uw inrichting met een script</span><span class="en">Your configuration checked with a script</span></li>
+              <li><span class="nl">Documentatie, kennisoverdracht en decharge</span><span class="en">Documentation, knowledge transfer and sign-off</span></li>
+              <li><span class="nl">Ook Defender for Identity en Defender for Cloud Apps</span><span class="en">Also Defender for Identity and Defender for Cloud Apps</span></li>
             </ul>
           </article>
 
@@ -462,36 +448,6 @@
           </article>
 
           <article class="card">
-            <img class="icon-dark" src="assets/icons/purview-data-compliance-dark.svg?v=10" alt="Purview data compliance" />
-            <img class="icon-light" src="assets/icons/purview-data-compliance-light.svg?v=10" alt="Purview data compliance" />
-            <span class="tag"><span class="nl">Gegevensbescherming &amp; compliance</span><span class="en">Data protection &amp; compliance</span></span>
-            <h3>Compliance-management</h3>
-            <p class="nl">Sensitivity labels, Data Loss Prevention, retentiebeleid: uw data is geclassificeerd, beschermd en compliant.</p>
-            <p class="en">Sensitivity labels, Data Loss Prevention, retention policies: your data is classified, protected and compliant.</p>
-            <ul>
-              <li>Microsoft Purview</li>
-              <li>Sensitivity labels &amp; DLP</li>
-              <li><span class="nl">Retentiebeleid &amp; archivering</span><span class="en">Retention policies &amp; archiving</span></li>
-              <li><span class="nl">Compliance Score-optimalisatie</span><span class="en">Compliance Score optimisation</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/security-assessment-dark.svg?v=10" alt="Security assessment" />
-            <img class="icon-light" src="assets/icons/security-assessment-light.svg?v=10" alt="Security assessment" />
-            <span class="tag"><span class="nl">Tenant-analyse</span><span class="en">Tenant analysis</span></span>
-            <h3>Security assessment</h3>
-            <p class="nl">Voor bestaande M365-tenants: wij analyseren uw huidige beveiliging en leveren duidelijke aanbevelingen.</p>
-            <p class="en">For existing M365 tenants: we analyse your current security posture and deliver clear recommendations.</p>
-            <ul>
-              <li><span class="nl">Volledige tenant-analyse</span><span class="en">Full tenant analysis</span></li>
-              <li><span class="nl">Rapport met kwetsbaarheden</span><span class="en">Vulnerability report</span></li>
-              <li><span class="nl">Geprioriteerd maatregelenplan</span><span class="en">Prioritised action plan</span></li>
-              <li><span class="nl">Resultaat binnen 48 uur</span><span class="en">Results within 48 hours</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
             <img class="icon-dark" src="assets/icons/awareness-training-dark.svg?v=10" alt="Security awareness training" />
             <img class="icon-light" src="assets/icons/awareness-training-light.svg?v=10" alt="Security awareness training" />
             <span class="tag"><span class="nl">Medewerkers</span><span class="en">People</span></span>
@@ -503,6 +459,21 @@
               <li><span class="nl">Interactieve online trainingen</span><span class="en">Interactive online training</span></li>
               <li><span class="nl">Geautomatiseerde campagnes</span><span class="en">Automated training campaigns</span></li>
               <li><span class="nl">Bewijs voor compliance-audits</span><span class="en">Evidence for compliance audits</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <img class="icon-dark" src="assets/icons/proven-results-dark.svg?v=10" alt="" />
+            <img class="icon-light" src="assets/icons/proven-results-light.svg?v=10" alt="" />
+            <span class="tag"><span class="nl">Vanaf voorjaar 2027</span><span class="en">From spring 2027</span></span>
+            <h3><span class="nl">NIS2-ketenbewijs voor het mkb</span><span class="en">NIS2 supply-chain evidence for SMBs</span></h3>
+            <p class="nl">Valt uw klant onder de Cyberbeveiligingswet (NIS2)? Dan vraagt die klant u als leverancier om bewijs dat uw beveiliging op orde is. Wij helpen u dat bewijs op te bouwen en bij te houden, vanuit uw eigen Microsoft 365-tenant.</p>
+            <p class="en">Is your customer covered by the Dutch Cybersecurity Act (NIS2)? Then that customer will ask you, as a supplier, for evidence that your security is in order. We help you build and maintain that evidence, from your own Microsoft 365 tenant.</p>
+            <ul>
+              <li><span class="nl">Nulmeting van uw beveiliging</span><span class="en">Baseline measurement of your security</span></li>
+              <li><span class="nl">Bewijs dat in uw eigen tenant blijft</span><span class="en">Evidence that stays in your own tenant</span></li>
+              <li><span class="nl">Toegang met alleen leesrechten</span><span class="en">Read-only access</span></li>
+              <li><span class="nl">Hulp bij vragenlijsten van uw klanten</span><span class="en">Help with your customers' questionnaires</span></li>
             </ul>
           </article>
         </div>
@@ -631,8 +602,8 @@
             <img class="icon-light" src="assets/icons/security-assessment-light.svg?v=10" alt="" />
             <span class="tag"><span class="nl">Toetsen</span><span class="en">Assess</span></span>
             <h3><span class="nl">Hoe veilig is uw tenant?</span><span class="en">How secure is your tenant?</span></h3>
-            <p class="nl">Meet hoe veilig uw tenant is ingericht, met alleen leesrechten. Per bevinding ziet u welke baseline die oplost.</p>
-            <p class="en">Measures how securely your tenant is configured, with read-only access. For each finding you see which baseline resolves it.</p>
+            <p class="nl">Onze <a href="#scan-vs-analyse">tenant-analyse</a> meet met alleen leesrechten hoe veilig uw tenant is ingericht. Per bevinding ziet u welke baseline die oplost.</p>
+            <p class="en">Our <a href="#scan-vs-analyse">tenant analysis</a> measures how securely your tenant is configured, with read-only access. For each finding you see which baseline resolves it.</p>
             <ul><li>Security Assessment</li></ul>
           </article>
         </div>
