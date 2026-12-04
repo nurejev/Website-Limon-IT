@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cv Mihai Monte — Limon-IT | Microsoft Security Consultant</title>
-  <meta name="description" content="Cv en projecten van Mihai Monte, Microsoft Security Consultant en oprichter van Limon-IT: Defender, Intune, Entra ID, Purview en Microsoft 365-baselines." />
+  <meta name="description" content="Cv van Mihai Monte, Microsoft Security Consultant en eigenaar van Limon-IT: Defender, Intune, Entra ID, Purview, Sentinel en Azure." />
   <meta name="theme-color" content="#12331f" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=10" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
@@ -307,37 +307,79 @@
     .foot a.foot-link{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
     .foot a.foot-link:hover{color:var(--accent)}
 
-    /* ============ CV page ============ */
-    .cv-sub{color:var(--muted); font-weight:600; margin:.2rem 0 1rem}
-    .cv-section{padding-top:clamp(24px,4vw,48px); padding-bottom:clamp(24px,4vw,48px)}
-    .timeline{position:relative; margin-top:1.4rem; display:grid; gap:1rem}
-    .tl-item{display:grid; grid-template-columns:150px 1fr; gap:1.2rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.4rem}
-    .tl-when{font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums}
-    .tl-body h3{margin:0; font-size:1.15rem}
-    .tl-role{margin:.15rem 0 .5rem; color:var(--muted); font-weight:600; font-size:.95rem}
-    .tl-body p{margin:.3rem 0; color:var(--ink-2)}
-    .tl-tags{list-style:none; padding:0; margin:.7rem 0 0; display:flex; flex-wrap:wrap; gap:.4rem}
-    .tl-tags li{font-size:.8rem; padding:.2rem .6rem; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink-2)}
-    .skills{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.2rem}
-    .skill{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem}
-    .skill h4{margin:0 0 .4rem; color:var(--ink)}
-    .skill p{margin:0; color:var(--ink-2); font-size:.94rem}
-    .cv-note{margin-top:1.2rem; color:var(--muted); font-size:.9rem}
-    mark.todo{background:#f7d65a; color:#12331f; border-radius:4px; padding:0 .25rem}
+    /* ============ CV page (sidebar layout, Limon-IT colours) ============ */
+    .cv-wrap{padding-top:clamp(16px,3vw,32px)}
+    .cv-actions{display:flex; gap:.6rem; flex-wrap:wrap; justify-content:flex-end; margin-bottom:1rem}
+    .cv{display:grid; grid-template-columns:300px 1fr; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--border)}
+    .cv-side{background:var(--green-deep); color:#eaf3ec; padding:1.6rem 1.4rem}
+    .cv-photo{border:2px solid var(--lemon); border-radius:14px; aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#0c1811; margin-bottom:1.4rem}
+    .cv-photo img{width:62%; height:auto}
+    .side-h{display:flex; align-items:center; gap:.7rem; margin:1.5rem 0 .8rem; font-size:1.05rem; letter-spacing:.08em; text-transform:uppercase; color:var(--lemon)}
+    .side-h::after{content:""; flex:1; height:1px; background:#f7d65a66}
+    .side-contact{list-style:none; padding:0; margin:0; display:grid; gap:.65rem; font-size:.9rem}
+    .side-contact li{display:flex; align-items:center; gap:.7rem}
+    .side-contact a{color:#eaf3ec; text-decoration:none; word-break:break-word}
+    .side-contact .ico{width:20px; height:20px; fill:#eaf3ec; flex-shrink:0}
+    .side-skills h4{margin:.9rem 0 .25rem; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lemon)}
+    .side-skills p{margin:0; font-size:.86rem; line-height:1.6; color:#d6e4da}
+    .side-quote{margin:1.8rem 0 0; border:1px solid #f7d65a66; border-radius:12px; padding:1rem 1.1rem; font-size:1.1rem; line-height:1.4; color:#fff}
+    .side-quote .q{display:block; color:var(--lemon); font-size:2rem; line-height:1; font-weight:800}
+    .cv-main{background:#fff; color:#12331f; padding:1.8rem 2rem 2rem}
+    .cv-top{display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.4rem}
+    .cv-name{margin:0; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; text-transform:uppercase; letter-spacing:.02em; color:#12331f}
+    .cv-role{margin:.5rem 0 0; letter-spacing:.32em; text-transform:uppercase; font-weight:700; color:#1e4729}
+    .cv-role::after{content:""; display:block; width:90px; height:3px; background:#f2c94c; margin-top:.7rem}
+    .cv-logo{width:96px; height:auto}
+    .cv-h{display:flex; align-items:center; gap:.7rem; margin:1.8rem 0 .8rem; font-size:1.25rem; text-transform:uppercase; letter-spacing:.04em; color:#12331f}
+    .cv-h::after{content:""; flex:1; height:2px; background:#1e4729; opacity:.6}
+    .cv-hico{width:38px; height:38px; padding:8px; border-radius:50%; background:#1e4729; fill:#f7d65a; flex-shrink:0}
+    .cv-p{margin:0; color:#33523d; font-size:.95rem}
+    .jobs{display:grid; gap:.2rem}
+    .job{display:grid; grid-template-columns:110px 1fr; gap:1rem; position:relative}
+    .job-when{font-weight:700; color:#1e4729; font-size:.88rem; padding-top:.1rem; font-variant-numeric:tabular-nums}
+    .job-body{border-left:2px solid #1e4729; padding:0 0 1rem 1.1rem; position:relative}
+    .job-body::before{content:""; position:absolute; left:-6px; top:.35rem; width:10px; height:10px; border-radius:50%; background:#f2c94c; border:1px solid #1e4729}
+    .job-title{font-size:.95rem; color:#12331f}
+    .job-title .sep{margin:0 .5rem; color:#8ca991}
+    .job ul{margin:.4rem 0 0; padding-left:1.1rem; color:#33523d; font-size:.86rem}
+    .job li{margin:.2rem 0}
+    .job.compact .job-body{padding-bottom:.55rem}
+    .certs{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:.55rem 1.2rem; font-size:.86rem; color:#33523d}
+    .certs li{display:flex; gap:.55rem; align-items:flex-start}
+    .certs b{color:#12331f}
+    .certs em{color:#5f7a67; font-style:normal}
+    .cico{width:20px; height:20px; fill:#1e4729; flex-shrink:0; margin-top:.05rem}
+    .exps{display:grid; gap:.7rem}
+    .exp h4{margin:0 0 .2rem; color:#1e4729; font-size:.95rem}
+    .exp ul{margin:0; padding-left:1.1rem; color:#33523d; font-size:.86rem}
+    .cv-note{margin:1.4rem 0 0; color:#5f7a67; font-size:.8rem}
     @media (max-width:900px){
-      .skills{grid-template-columns:1fr 1fr}
+      .cv{grid-template-columns:1fr}
+      .cv-photo{max-width:140px}
+      .cv-side{display:grid; grid-template-columns:1fr; }
     }
     @media (max-width:600px){
-      .tl-item{grid-template-columns:1fr; gap:.3rem; padding:1rem 1.1rem}
-      .skills{grid-template-columns:1fr}
+      .cv-main{padding:1.3rem 1.1rem}
+      .job{grid-template-columns:1fr; gap:.1rem}
+      .job-when{padding-left:1.1rem}
+      .certs{grid-template-columns:1fr}
+      .cv-logo{width:64px}
+      .cv-role{letter-spacing:.18em}
     }
     @media print{
-      header, footer, .no-print{display:none !important}
-      html, body{background:#fff !important; color:#000 !important}
-      .section{padding:10px 0 !important}
-      .tl-item, .skill{break-inside:avoid; box-shadow:none; border-color:#ccc; background:#fff}
-      .tl-when{color:#1e4729}
-      .hero{background:none !important}
+      @page{size:A4; margin:0}
+      body > header, body > footer, .no-print{display:none !important}
+      html, body{background:#fff !important}
+      .cv-wrap{padding:0 !important} .cv-wrap .container{max-width:none; padding:0}
+      html{font-size:11.5px}
+      .cv{grid-template-columns:60mm 1fr; border:0; border-radius:0; box-shadow:none; overflow:visible}
+      .cv-side{display:block !important; padding:9mm 6mm}
+      .cv-photo{max-width:none}
+      .cv-main{padding:9mm 9mm}
+      .cv-h{margin:1.2rem 0 .6rem}
+      .cv-side{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+      .cv-hico,.job-body::before{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+      .job, .certs li, .exp{break-inside:avoid}
     }
   </style>
 </head>
@@ -373,160 +415,50 @@
   </header>
 
   <main id="top">
-
-    <section class="hero section cv-hero" style="padding-top:clamp(20px,3vw,36px); padding-bottom:clamp(16px,2vw,24px)">
+    <section class="section cv-wrap">
       <div class="container">
-        <span class="eyebrow"><span class="nl">Cv en projecten</span><span class="en">CV and projects</span></span>
-        <h1>Mihai Monte</h1>
-        <p class="cv-sub"><span class="nl">Microsoft Security Consultant · oprichter Limon-IT · Zoetermeer</span><span class="en">Microsoft Security Consultant · founder of Limon-IT · Zoetermeer</span></p>
-        <p class="nl">Mihai beveiligt Microsoft 365-omgevingen van mkb tot multinational: identiteiten, apparaten, mail en gegevens. Hij combineert ruim twintig jaar ervaring in IT-infrastructuur met een specialisatie in Microsoft Security. Zijn werk is praktisch en aantoonbaar: vaste baselines, heldere documentatie en een overdracht die uw eigen team begrijpt.</p>
-        <p class="en">Mihai secures Microsoft 365 environments from SMBs to multinationals: identities, devices, mail and data. He combines more than twenty years of IT infrastructure experience with a specialization in Microsoft Security. His work is practical and demonstrable: fixed baselines, clear documentation and a handover your own team understands.</p>
-        <div class="hero-cta no-print" style="margin-top:1rem">
+        <div class="cv-actions no-print">
           <button class="btn btn-primary" onclick="window.print()"><span class="nl">Opslaan als pdf</span><span class="en">Save as PDF</span></button>
           <a class="btn btn-ghost" href="index.html#contact"><span class="nl">Neem contact op</span><span class="en">Get in touch</span></a>
         </div>
+        <article class="cv">
+          <aside class="cv-side">
+            <div class="cv-photo"><img src="assets/logo-mark-dark.svg?v=10" alt="Limon-IT"></div>
+            <h3 class="side-h">Contact</h3>
+            <ul class="side-contact">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>Zoetermeer</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><a href="tel:+31612447920">06 1244 7920</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15 15 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4ZM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h2.9c.3 1.4.8 2.7 1.4 3.9A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.9C8.8 5.3 8.3 6.6 8 8Zm4 12c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4Zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4Zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h2.9a8 8 0 0 1-4.3 3.9ZM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg><a href="https://limon-it.nl">limon-it.nl</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 7v8h2.6v-8H6.5Zm1.3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM11 10v8h2.6v-4.2c0-1.1.2-2.2 1.6-2.2 1.3 0 1.3 1.3 1.3 2.3V18H19v-4.7c0-2.3-.5-4-3.2-4-1.3 0-2.2.7-2.5 1.4V10H11Z"/></svg><a href="https://www.linkedin.com/in/mmonte/" target="_blank" rel="noopener">linkedin.com/in/mmonte</a></li>
+            </ul>
+            <h3 class="side-h">Skills</h3>
+            <div class="side-skills"><h4><span class="nl">Identiteit en toegang</span><span class="en">Identity and access</span></h4><p>Entra ID · Conditional Access · PIM · Access reviews · Passwordless</p><h4><span class="nl">Apparaten</span><span class="en">Devices</span></h4><p>Intune · Autopilot · Defender for Endpoint · Defender for Business</p><h4><span class="nl">Detectie en respons</span><span class="en">Detection and response</span></h4><p>Defender XDR · Sentinel · KQL · DFIR</p><h4><span class="nl">Gegevens en compliance</span><span class="en">Data and compliance</span></h4><p>Purview · DLP · Labels · ISO 27001 · NIS2 · CIS</p><h4><span class="nl">Azure en infrastructuur</span><span class="en">Azure and infrastructure</span></h4><p>Landing zones · Bicep · Azure DevOps · Azure Migrate · AVD · Hyper-V · VMware</p><h4><span class="nl">Automatisering</span><span class="en">Automation</span></h4><p>PowerShell · Microsoft Graph · Azure CLI</p></div>
+            <h3 class="side-h"><span class="nl">Talen</span><span class="en">Languages</span></h3>
+            <div class="side-skills"><p><span class="nl">Nederlands (moedertaal)</span><span class="en">Dutch (native)</span><br><span class="nl">Papiaments (moedertaal)</span><span class="en">Papiamento (native)</span><br><span class="nl">Engels (professioneel)</span><span class="en">English (professional)</span></p></div>
+            <blockquote class="side-quote"><span class="nl">Veilig. Aantoonbaar. Compliant.</span><span class="en">Secure. Demonstrable. Compliant.</span></blockquote>
+          </aside>
+          <div class="cv-main">
+            <div class="cv-top">
+              <div>
+                <h1 class="cv-name">Mihai Monte</h1>
+                <p class="cv-role">Microsoft Security Consultant</p>
+              </div>
+              <img class="cv-logo" src="assets/logo-mark-light.svg?v=10" alt="">
+            </div>
+            <h2 class="cv-h"><svg class="cv-hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14Z"/></svg><span><span class="nl">Profiel</span><span class="en">Profile</span></span></h2>
+            <p class="nl cv-p">Gedreven Microsoft Security Consultant met ruim 20 jaar ervaring in ICT-infrastructuur, waarvan de laatste jaren volledig gericht op Microsoft Security en de public cloud. Ik help organisaties van mkb tot multinational met de stap naar de cloud en met Zero Trust: identiteiten, apparaten, mail en gegevens. Ik werk resultaatgericht, onderbouw keuzes met feiten en zorg voor een overdracht die het eigen team begrijpt.</p>
+            <p class="en cv-p">Driven Microsoft Security Consultant with more than 20 years of IT infrastructure experience, recently fully focused on Microsoft Security and the public cloud. I help organizations from SMBs to multinationals move to the cloud and adopt Zero Trust: identities, devices, mail and data. I am results-driven, back choices with facts and deliver a handover the in-house team understands.</p>
+            <h2 class="cv-h"><svg class="cv-hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a1 1 0 0 1 1-1Zm1 3h4V6h-4v1Z"/></svg><span><span class="nl">Werkervaring</span><span class="en">Work experience</span></span></h2>
+            <div class="jobs"><div class="job"><div class="job-when">2013 – <span class="nl">heden</span><span class="en">present</span></div><div class="job-body"><div class="job-title"><b>Limon-IT</b><span class="sep">|</span><span class="nl">Eigenaar en Microsoft Security Consultant</span><span class="en">Owner and Microsoft Security Consultant</span></div><ul><li><span class="nl">Freelance Microsoft Security Consultant bij een internationale zoetwarenfabrikant (45.000+ medewerkers): Defender XDR, Intune, Entra ID en Zero Trust.</span><span class="en">Freelance Microsoft Security Consultant at an international confectionery manufacturer (45,000+ employees): Defender XDR, Intune, Entra ID and Zero Trust.</span></li><li><span class="nl">Ontwikkelen en onderhouden van 15 Microsoft 365-baselines voor identiteit, apparaten, mail, netwerk en gegevens.</span><span class="en">Developing and maintaining 15 Microsoft 365 baselines for identity, devices, mail, network and data.</span></li><li><span class="nl">Incident response en forensisch onderzoek in Microsoft 365 en op endpoints.</span><span class="en">Incident response and forensic investigation in Microsoft 365 and on endpoints.</span></li><li><span class="nl">Bouwen van gratis tools: ENCA voor Conditional Access en M365 Triage voor incident response.</span><span class="en">Building free tools: ENCA for Conditional Access and M365 Triage for incident response.</span></li></ul></div></div><div class="job"><div class="job-when">2019 – <span class="nl">heden</span><span class="en">present</span></div><div class="job-body"><div class="job-title"><b>Dovilo · Inspark · Trianti</b><span class="sep">|</span><span class="nl">Consultant, Senior System Engineer en Cloud Architect</span><span class="en">Consultant, Senior System Engineer and Cloud Architect</span></div><ul><li><span class="nl">Security assessments op basis van CIS, Secure Score en Conditional Access, met eindrapport en verbeterplan volgens Zero Trust.</span><span class="en">Security assessments based on CIS, Secure Score and Conditional Access, with a final report and a Zero Trust improvement plan.</span></li><li><span class="nl">Identity and Access Management: Conditional Access, PIM, access reviews, passwordless en custom admin roles.</span><span class="en">Identity and access management: Conditional Access, PIM, access reviews, passwordless and custom admin roles.</span></li><li><span class="nl">Migraties van ESET naar Defender for Endpoint en Defender for Business; uitrol van Defender for Office 365 en Defender for Cloud Apps.</span><span class="en">Migrations from ESET to Defender for Endpoint and Defender for Business; rollout of Defender for Office 365 and Defender for Cloud Apps.</span></li><li><span class="nl">Purview-dataclassificatie, DLP en Microsoft Sentinel ingericht; projectleider voor Intune-implementaties.</span><span class="en">Set up Purview data classification, DLP and Microsoft Sentinel; project lead for Intune implementations.</span></li><li><span class="nl">Azure landing zones, Bicep, Azure DevOps-pipelines, Azure Migrate en AVD voor onder meer veiligheidsregio's, een gemeente, een zorgverzekeraar en industriële bedrijven.</span><span class="en">Azure landing zones, Bicep and Azure DevOps pipelines, Azure Migrate and AVD for safety regions, a municipality, a health insurer and industry, among others.</span></li><li><span class="nl">Productontwikkeling (Cybersecurity Assessment, back-up as a service) en de CISO-rol voor ISO 27001.</span><span class="en">Product development (Cybersecurity Assessment, backup as a service) and the CISO role for ISO 27001.</span></li></ul></div></div><div class="job"><div class="job-when">2018 – 2019</div><div class="job-body"><div class="job-title"><b>Netflex</b><span class="sep">|</span><span class="nl">Projectleider (PRINCE2)</span><span class="en">Project manager (PRINCE2)</span></div><ul><li><span class="nl">Cloudwerkplekken met Microsoft 365, Intune en Autopilot, onder meer in de zorg.</span><span class="en">Cloud workplaces with Microsoft 365, Intune and Autopilot, including healthcare.</span></li><li><span class="nl">Vervanging van VMware-platformen, Windows 10 voor VDI en een interne migratie naar Azure.</span><span class="en">Replacement of VMware platforms, Windows 10 for VDI and an internal migration to Azure.</span></li></ul></div></div><div class="job"><div class="job-when">2015 – 2018</div><div class="job-body"><div class="job-title"><b>Webhelp Nederland</b><span class="sep">|</span><span class="nl">Manager IT Operations en systeemspecialist</span><span class="en">IT Operations Manager and system specialist</span></div><ul><li><span class="nl">Leiding aan een beheer- en projectteam van zeven mensen en de externe servicedesk.</span><span class="en">Led a management and project team of seven and the external service desk.</span></li><li><span class="nl">Processen beschreven voor ISO 27001: antivirus, patchmanagement, back-up en recovery, veilig beheer.</span><span class="en">Described processes for ISO 27001: antivirus, patch management, backup and recovery, secure administration.</span></li><li><span class="nl">Netwerk vernieuwd met Cisco Nexus, FortiGate-firewalls ingevoerd en een datacenter verhuisd.</span><span class="en">Renewed the network with Cisco Nexus, introduced FortiGate firewalls and moved a data center.</span></li></ul></div></div><div class="job compact"><div class="job-when">2014 – 2015</div><div class="job-body"><div class="job-title"><b>Trianti Automatisering</b><span class="sep">|</span><span class="nl">Systeembeheerder Microsoft, Exchange en SQL</span><span class="en">System administrator Microsoft, Exchange and SQL</span></div></div></div><div class="job compact"><div class="job-when">2012 – 2014</div><div class="job-body"><div class="job-title"><b>CCGroup NL</b><span class="sep">|</span><span class="nl">Teamleider ICT, diverse infrastructuurprojecten</span><span class="en">IT team lead, various infrastructure projects</span></div></div></div><div class="job compact"><div class="job-when">2008 – 2012</div><div class="job-body"><div class="job-title"><b>OmnIT</b><span class="sep">|</span><span class="nl">Teamleider Netwerkservices en consultant</span><span class="en">Team lead Network Services and consultant</span></div></div></div><div class="job compact"><div class="job-when">2007 – 2008</div><div class="job-body"><div class="job-title"><b>Lectron</b><span class="sep">|</span><span class="nl">Netwerkconsultant</span><span class="en">Network consultant</span></div></div></div><div class="job compact"><div class="job-when">2000 – 2007</div><div class="job-body"><div class="job-title"><b>OST / OmnIT</b><span class="sep">|</span><span class="nl">Netwerkconsultant</span><span class="en">Network consultant</span></div></div></div></div>
+            <h2 class="cv-h"><svg class="cv-hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 1 3.6 10.8L17 22l-5-3-5 3 1.4-9.2A6 6 0 0 1 12 2Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span><span class="nl">Certificaten en diploma's</span><span class="en">Certificates and diplomas</span></span></h2>
+            <ul class="certs"><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>SC-200</b> Security Operations Analyst Associate <em>(2022)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>SC-300</b> Identity and Access Administrator Associate <em>(2022)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>SC-400</b> Information Protection Administrator Associate <em>(2023)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>MS-500</b> Microsoft 365 Security Administrator Associate <em>(2022)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>SC-900</b> Security, Compliance and Identity Fundamentals <em>(2022)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>AZ-500</b> Azure Security Engineer Associate <em>(2020)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>AZ-305</b> Azure Solutions Architect Expert <em>(2020)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>AZ-104</b> Azure Administrator Associate <em>(2020)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>AZ-140</b> Azure Virtual Desktop Specialty <em>(2023)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>AZ-900</b> Azure Fundamentals <em>(2019)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg><span><b>CCSA R80</b> Check Point Certified Security Administrator <em>(2021)</em></span></li><li><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 1 3.6 10.8L17 22l-5-3-5 3 1.4-9.2A6 6 0 0 1 12 2Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span><b><span class="nl">Bachelor ICT</span><span class="en">Bachelor ICT</span></b> <span class="nl">Hogeschool NOVI</span><span class="en">NOVI University of Applied Sciences</span> <em>(2006 – 2011)</em></span></li></ul>
+            <h2 class="cv-h"><svg class="cv-hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v2h3v2H7v-2h3v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v8h14V7H5Z"/></svg><span><span class="nl">Vaardigheden en expertise</span><span class="en">Skills and expertise</span></span></h2>
+            <div class="exps"><div class="exp"><h4><span class="nl">Security-architectuur en Zero Trust</span><span class="en">Security architecture and Zero Trust</span></h4><ul><li><span class="nl">Ontwerp van identiteits-, apparaat- en databeveiliging met de Microsoft-securitystack.</span><span class="en">Design of identity, device and data security with the Microsoft security stack.</span></li><li><span class="nl">Vaste baselines die per klant op licenties zijn afgestemd.</span><span class="en">Fixed baselines matched to each client's licences.</span></li></ul></div><div class="exp"><h4><span class="nl">Assessments en advies</span><span class="en">Assessments and advice</span></h4><ul><li><span class="nl">Tenant-analyses op basis van CIS en Secure Score, met een rapport dat ook de directie begrijpt.</span><span class="en">Tenant analyses based on CIS and Secure Score, with a report management understands.</span></li><li><span class="nl">Advies over ISO 27001, NIS2 en de Cyberbeveiligingswet.</span><span class="en">Advice on ISO 27001, NIS2 and the Dutch Cybersecurity Act.</span></li></ul></div><div class="exp"><h4><span class="nl">Detectie en respons</span><span class="en">Detection and response</span></h4><ul><li><span class="nl">Defender XDR en Sentinel inrichten, KQL-hunting en incidentonderzoek.</span><span class="en">Setting up Defender XDR and Sentinel, KQL hunting and incident investigation.</span></li></ul></div><div class="exp"><h4><span class="nl">Cloud en infrastructuur</span><span class="en">Cloud and infrastructure</span></h4><ul><li><span class="nl">Azure landing zones, infrastructure as code en migraties naar Azure en AVD.</span><span class="en">Azure landing zones, infrastructure as code and migrations to Azure and AVD.</span></li></ul></div><div class="exp"><h4><span class="nl">Projectleiding</span><span class="en">Project management</span></h4><ul><li><span class="nl">Plan van aanpak, planning, voortgangsrapportage en afstemming met klant en leveranciers.</span><span class="en">Project plan, scheduling, progress reporting and alignment with client and suppliers.</span></li></ul></div></div>
+            <p class="cv-note"><span class="nl">Klanten staan in algemene termen beschreven. Referenties zijn op verzoek beschikbaar.</span><span class="en">Clients are described in general terms. References are available on request.</span></p>
+          </div>
+        </article>
       </div>
     </section>
-
-    <section id="recent" class="section cv-section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Recente opdrachten</span><span class="en">Recent engagements</span></span>
-        <h2><span class="nl">Opdrachten van de afgelopen jaren</span><span class="en">Engagements in recent years</span></h2>
-        <div class="timeline">
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark> – <span class="nl">heden</span><span class="en">present</span></div>
-            <div class="tl-body">
-              <h3><span class="nl">Limon-IT (eigen bedrijf)</span><span class="en">Limon-IT (own company)</span></h3>
-              <p class="tl-role"><span class="nl">Oprichter en Microsoft Security Consultant</span><span class="en">Founder and Microsoft Security Consultant</span></p>
-              <p class="nl">Ontwikkelt en onderhoudt vijftien Microsoft 365-baselines, deels gebaseerd op community-baselines, en bouwt gratis tools zoals ENCA (Conditional Access) en M365 Triage (incident response).</p>
-              <p class="en">Develops and maintains fifteen Microsoft 365 baselines, partly based on community baselines, and builds free tools such as ENCA (Conditional Access) and M365 Triage (incident response).</p>
-              <ul class="tl-tags"><li>Baselines</li><li>ENCA</li><li>M365 Triage</li><li>DFIR</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark> – <span class="nl">heden</span><span class="en">present</span></div>
-            <div class="tl-body">
-              <h3><span class="nl">Internationale zoetwarenfabrikant</span><span class="en">International confectionery manufacturer</span></h3>
-              <p class="tl-role"><span class="nl">Microsoft Security Consultant (freelance) · 45.000+ medewerkers</span><span class="en">Microsoft Security Consultant (freelance) · 45,000+ employees</span></p>
-              <p class="nl">Ontwerp, implementatie en beheer van de Microsoft-securitystack voor een wereldwijde organisatie. Zero Trust-toegang met Entra ID en Conditional Access, Defender XDR voor detectie en respons, en Intune voor apparaatbeheer en -beveiliging.</p>
-              <p class="en">Design, implementation and management of the Microsoft security stack for a global organization. Zero Trust access with Entra ID and Conditional Access, Defender XDR for detection and response, and Intune for device management and security.</p>
-              <ul class="tl-tags"><li>Defender XDR</li><li>Intune</li><li>Entra ID</li><li>Conditional Access</li><li>Zero Trust</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark> – <span class="nl">heden</span><span class="en">present</span></div>
-            <div class="tl-body">
-              <h3><span class="nl">IT managed services provider</span><span class="en">IT managed services provider</span></h3>
-              <p class="tl-role"><span class="nl">Securityspecialist voor klantomgevingen</span><span class="en">Security specialist for client environments</span></p>
-              <p class="nl">Uitrol van de Limon-IT-baselines bij mkb-klanten van de provider: identiteit, apparaten, mail en samenwerken, netwerk en gegevens. Daarnaast Q&amp;A-sessies voor het technische team en, binnenkort, maandelijkse security insights en threat reports.</p>
-              <p class="en">Rollout of the Limon-IT baselines at the provider's SMB clients: identity, devices, mail and collaboration, network and data. Also Q&amp;A sessions for the technical team and, soon, monthly security insights and threat reports.</p>
-              <ul class="tl-tags"><li>Microsoft 365 Business Premium</li><li>Baselines</li><li>Defender</li><li>Intune</li><li>Purview</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark></div>
-            <div class="tl-body">
-              <h3><span class="nl">Landelijke onderwijsorganisatie</span><span class="en">National education organization</span></h3>
-              <p class="tl-role"><span class="nl">Microsoft Security Consultant</span><span class="en">Microsoft Security Consultant</span></p>
-              <p class="nl">Inrichting van Intune en Defender for Endpoint, en een security assessment van de Microsoft 365-tenant met een eindrapport en een geprioriteerd verbeterplan.</p>
-              <p class="en">Set-up of Intune and Defender for Endpoint, plus a security assessment of the Microsoft 365 tenant with a final report and a prioritized improvement plan.</p>
-              <ul class="tl-tags"><li>Intune</li><li>Defender for Endpoint</li><li>Security assessment</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark></div>
-            <div class="tl-body">
-              <h3><span class="nl">Facilitaire dienstverlener</span><span class="en">Facility services provider</span></h3>
-              <p class="tl-role"><span class="nl">Microsoft Security Consultant</span><span class="en">Microsoft Security Consultant</span></p>
-              <p class="nl">Beveiliging van identiteiten en apparaten met Defender, Intune en Entra ID, inclusief advies over ketenverplichtingen onder de Cyberbeveiligingswet (NIS2).</p>
-              <p class="en">Securing identities and devices with Defender, Intune and Entra ID, including advice on supply chain obligations under the Dutch Cybersecurity Act (NIS2).</p>
-              <ul class="tl-tags"><li>Defender</li><li>Intune</li><li>Identity security</li><li>NIS2</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[jaar]</span><span class="en">[year]</span></mark></div>
-            <div class="tl-body">
-              <h3><span class="nl">Executive search- en consultancyorganisatie</span><span class="en">Executive search and consultancy organization</span></h3>
-              <p class="tl-role"><span class="nl">Microsoft Security Consultant</span><span class="en">Microsoft Security Consultant</span></p>
-              <p class="nl">Endpoint- en identity security: apparaten veilig beheren met Intune en toegang beschermen met Entra ID en Conditional Access.</p>
-              <p class="en">Endpoint and identity security: managing devices securely with Intune and protecting access with Entra ID and Conditional Access.</p>
-              <ul class="tl-tags"><li>Intune</li><li>Entra ID</li><li>Conditional Access</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="expertise" class="section cv-section frameworks">
-      <div class="container">
-        <span class="eyebrow">Expertise</span>
-        <h2><span class="nl">Kennis en tools</span><span class="en">Knowledge and tools</span></h2>
-        <div class="skills"><div class="skill"><h4><span class="nl">Identiteit en toegang</span><span class="en">Identity and access</span></h4><p>Entra ID, Conditional Access, Privileged Identity Management, Identity Protection, Defender for Identity</p></div><div class="skill"><h4><span class="nl">Apparaten</span><span class="en">Devices</span></h4><p>Intune (Windows, macOS, iOS, Android), Defender for Endpoint, ASR-regels, app protection</p></div><div class="skill"><h4><span class="nl">Detectie en respons</span><span class="en">Detection and response</span></h4><p>Defender XDR, Sentinel, KQL, incident response en forensisch onderzoek in Microsoft 365</p></div><div class="skill"><h4><span class="nl">Mail, samenwerken en gegevens</span><span class="en">Mail, collaboration and data</span></h4><p>Defender for Office 365, Exchange Online, SharePoint en Teams, Purview (DLP, labels)</p></div><div class="skill"><h4><span class="nl">Compliance</span><span class="en">Compliance</span></h4><p>ISO 27001, NIS2/Cyberbeveiligingswet, AVG, CIS Benchmarks, Secure Score</p></div><div class="skill"><h4><span class="nl">Automatisering</span><span class="en">Automation</span></h4><p>PowerShell, Microsoft Graph, eigen tools ENCA en M365 Triage</p></div></div>
-      </div>
-    </section>
-
-    <section id="eerder" class="section cv-section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Eerdere loopbaan</span><span class="en">Earlier career</span></span>
-        <h2><span class="nl">Van servicedesk tot architect</span><span class="en">From service desk to architect</span></h2>
-        <div class="timeline">
-          <article class="tl-item">
-            <div class="tl-when"><mark class="todo"><span class="nl">[2011 – 20xx]</span><span class="en">[2011 – 20xx]</span></mark></div>
-            <div class="tl-body">
-              <h3><span class="nl"><mark class="todo"><span class="nl">[werkgever of opdrachtgevers aanvullen]</span><span class="en">[add employer or clients]</span></mark></span><span class="en"><mark class="todo"><span class="nl">[werkgever of opdrachtgevers aanvullen]</span><span class="en">[add employer or clients]</span></mark></span></h3>
-              <p class="tl-role"><span class="nl"><mark class="todo"><span class="nl">[rol]</span><span class="en">[role]</span></mark></span><span class="en"><mark class="todo"><span class="nl">[rol]</span><span class="en">[role]</span></mark></span></p>
-              <p class="nl"><mark class="todo"><span class="nl">[Korte omschrijving van de belangrijkste opdrachten in deze periode.]</span><span class="en">[Short description of the main engagements in this period.]</span></mark></p>
-              <p class="en"><mark class="todo"><span class="nl">[Short description of the main engagements in this period.]</span><span class="en">[Short description of the main engagements in this period.]</span></mark></p>
-              <ul class="tl-tags"></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when">2008 – 2011</div>
-            <div class="tl-body">
-              <h3><span class="nl">OmnIT</span><span class="en">OmnIT</span></h3>
-              <p class="tl-role"><span class="nl">Consultant, technisch projectleider en teammanager</span><span class="en">Consultant, technical project lead and team manager</span></p>
-              <p class="nl">Projecten voor onder meer een private cloud bij een culturele stichting, een migratie bij een reisorganisatie en een beheerdienst op basis van een eigen platform. Leiding aan een team van technisch consultants.</p>
-              <p class="en">Projects including a private cloud for a cultural foundation, a migration for a travel company and a managed service on an in-house platform. Led a team of technical consultants.</p>
-              <ul class="tl-tags"><li>Private cloud</li><li>Windows Server</li><li>Exchange</li><li>Projectleiding</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when">2007 – 2008</div>
-            <div class="tl-body">
-              <h3><span class="nl">Lectron</span><span class="en">Lectron</span></h3>
-              <p class="tl-role"><span class="nl">Consultant</span><span class="en">Consultant</span></p>
-              <p class="nl">Onder meer een disaster recovery-oplossing en informatiebeveiliging volgens NEN 7510 voor een zorginstelling.</p>
-              <p class="en">Among others a disaster recovery solution and information security under NEN 7510 for a healthcare organization.</p>
-              <ul class="tl-tags"><li>Disaster recovery</li><li>NEN 7510</li></ul>
-            </div>
-          </article>
-          <article class="tl-item">
-            <div class="tl-when">2000 – 2007</div>
-            <div class="tl-body">
-              <h3><span class="nl">OmnIT</span><span class="en">OmnIT</span></h3>
-              <p class="tl-role"><span class="nl">Servicedesk en systeembeheer</span><span class="en">Service desk and system administration</span></p>
-              <p class="nl">Start van de loopbaan: gebruikersondersteuning en beheer van Windows-omgevingen, met doorgroei naar systeembeheer.</p>
-              <p class="en">Start of career: user support and management of Windows environments, growing into system administration.</p>
-              <ul class="tl-tags"><li>Servicedesk</li><li>Systeembeheer</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="opleiding" class="section cv-section frameworks">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Opleiding en certificeringen</span><span class="en">Education and certifications</span></span>
-        <h2><span class="nl">Opleiding</span><span class="en">Education</span></h2>
-        <div class="skills">
-          <div class="skill"><h4>MCSE</h4><p>NOVI, 2011 (<span class="nl">hbo-niveau</span><span class="en">higher professional level</span>)</p></div>
-          <div class="skill"><h4><span class="nl">Microsoft-certificeringen</span><span class="en">Microsoft certifications</span></h4><p><mark class="todo"><span class="nl">[aanvullen, bijvoorbeeld SC-200, SC-300, MD-102, SC-100]</span><span class="en">[add, for example SC-200, SC-300, MD-102, SC-100]</span></mark></p></div>
-          <div class="skill"><h4><span class="nl">Talen</span><span class="en">Languages</span></h4><p><span class="nl">Nederlands, Engels</span><span class="en">Dutch, English</span> <mark class="todo"><span class="nl">[aanvullen]</span><span class="en">[add]</span></mark></p></div>
-        </div>
-        <p class="cv-note"><span class="nl">Klantnamen staan op deze pagina in algemene termen. Referenties en namen deelt Mihai op verzoek, met toestemming van de klant.</span><span class="en">Client names are described in general terms on this page. References and names are available on request, with the client's consent.</span></p>
-      </div>
-    </section>
-
   </main>
 
   <!-- ============ Footer ============ -->
