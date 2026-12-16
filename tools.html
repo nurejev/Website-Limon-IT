@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tools — Limon-IT | Gratis Microsoft 365 security tools</title>
   <meta name="description" content="Limon-IT hardt uw Microsoft 365-tenant, implementeert Zero Trust-toegangscontrole en begeleidt u naar ISO 27001-, NIS2- en AVG-compliance. Veilig. Aantoonbaar. Compliant." />
-  <meta name="theme-color" content="#12331f" />
+  <meta name="theme-color" content="#0E1A12" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=10" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ============ Theme tokens (colours from the Limon-IT logo) ============ */
     :root{
@@ -306,7 +303,11 @@
     }
     .foot a.foot-link{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
     .foot a.foot-link:hover{color:var(--accent)}
+    .tools-cards .card{align-items:flex-start}
+    .tools-cards .tool-ico{margin:0 0 1rem}
+    @media (max-width:900px){.tools-cards .card{display:flex}}
   </style>
+  <link rel="stylesheet" href="assets/stijl-a.css?v=20">
 </head>
 <body>
 
@@ -314,9 +315,8 @@
   <header>
     <div class="container nav">
       <a href="index.html#top" class="brand" aria-label="Limon-IT home">
-        <img class="icon-dark" src="assets/logo-mark-dark.svg?v=10" alt="">
-        <img class="icon-light" src="assets/logo-mark-light.svg?v=10" alt="">
-        <span class="wordmark">Limon-<b>IT</b></span>
+        <img class="icon-light" src="assets/logo-limon-it-light.svg?v=20" alt="Limon-IT" width="142" height="40">
+        <img class="icon-dark" src="assets/logo-limon-it-dark.svg?v=20" alt="Limon-IT" width="142" height="40">
       </a>
       <nav id="site-nav">
         <ul class="nav-links">
@@ -333,8 +333,8 @@
       </nav>
       <div class="nav-actions">
         <button class="toggle" id="lang-toggle" aria-label="Switch language">EN</button>
-        <button class="toggle" id="theme-toggle" aria-label="Switch theme">🌗</button>
-        <button class="toggle hamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">☰</button>
+        <button class="toggle" id="theme-toggle" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/> <path d="M16 12a4 4 0 0 0-4-4"/> <path d="m19 5-1.256 1.256"/> <path d="M20 12h2"/></svg></button>
+        <button class="toggle hamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -346,8 +346,8 @@
       <div class="container">
         <span class="eyebrow">Tools</span>
         <h1><span class="nl">Gratis tools van Limon-IT</span><span class="en">Free tools by Limon-IT</span></h1>
-        <p class="nl">Naast onze dienstverlening ontwikkelen wij eigen tools: praktische, gratis hulpmiddelen voor iedereen die een Microsoft 365-omgeving beheert of beveiligt. Elke tool draait volledig in uw eigen browser met alleen-lezen Microsoft Graph-machtigingen: er verlaat geen data uw sessie.</p>
-        <p class="en">Alongside our services we build our own tools: practical, free utilities for anyone managing or securing a Microsoft 365 environment. Every tool runs entirely in your own browser with read-only Microsoft Graph permissions: no data ever leaves your session.</p>
+        <p class="nl">Naast onze dienstverlening maken wij eigen tools: praktische, gratis hulpmiddelen voor iedereen die een Microsoft 365-omgeving beheert of beveiligt. Elke tool draait in uw eigen browser.</p>
+        <p class="en">Alongside our services we build our own tools: practical, free utilities for anyone who manages or secures a Microsoft 365 environment. Every tool runs in your own browser.</p>
       </div>
     </section>
 
@@ -358,11 +358,10 @@
 
           <!-- ENCA -->
           <article id="enca" class="card">
-            <img class="icon-dark" src="assets/icons/enca-dark.svg?v=11" alt="ENCA — Conditional Access Tools" />
-            <img class="icon-light" src="assets/icons/enca-light.svg?v=11" alt="ENCA — Conditional Access Tools" />
+            <span class="ring ring-l tool-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/> <circle cx="18" cy="19" r="3"/> <circle cx="6" cy="5" r="3"/></svg></span>
             <span class="tag">Conditional Access</span>
             <h3>ENCA</h3>
-            <p class="nl"><b>Entra Conditional Access.</b> Bekijk, documenteer, analyseer en back-up uw Conditional Access-baseline. Blader door alle policies als kaarten, lijst of instellingenmatrix, genereer documentatie als Word, PDF of PNG, bouw een impactmatrix per gebruiker (wie omzeilt welke policy en waarom, en wie krijgt nergens MFA) en download JSON-back-ups.</p>
+            <p class="nl"><b>Entra Conditional Access.</b> Bekijk, documenteer en analyseer uw Conditional Access-baseline en maak er een back-up van. U bekijkt alle policies als kaarten, als lijst of als instellingenmatrix en maakt documentatie in Word, PDF of PNG. De impactmatrix per gebruiker laat zien wie welke policy omzeilt en waarom, en wie nergens MFA krijgt. Back-ups downloadt u als JSON.</p>
             <p class="en"><b>Entra Conditional Access.</b> Browse, document, analyze and back up your Conditional Access baseline. View every policy as cards, a list or a settings matrix, generate documentation as Word, PDF or PNG, build a per-user impact matrix (who bypasses which policy and why, and who gets no MFA at all) and download JSON backups.</p>
             <div class="hero-cta" style="margin-top:auto; padding-top:1rem">
               <a class="btn btn-primary" href="https://enca.limon-it.nl/" target="_blank" rel="noopener">Open ENCA →</a>
@@ -372,11 +371,10 @@
 
           <!-- M365 Triage -->
           <article id="triage" class="card">
-            <img class="icon-dark" src="assets/icons/triage-dark.svg?v=11" alt="M365 Triage — Incident Response Tool" />
-            <img class="icon-light" src="assets/icons/triage-light.svg?v=11" alt="M365 Triage — Incident Response Tool" />
+            <span class="ring ring-l tool-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></span>
             <span class="tag"><span class="nl">Incident Response</span><span class="en">Incident Response</span></span>
             <h3>M365 Triage</h3>
-            <p class="nl"><b>Vermoedt u een gehackte mailbox of gecompromitteerd account?</b> Onderzoek het direct vanuit uw browser. Sign-in-historie, audit trail, inbox-regels en OAuth-misbruik worden in seconden geanalyseerd, gerangschikt op ernst en voorzien van concrete aanbevolen acties. Exporteer bevindingen als CSV, JSON of PDF. Geïnspireerd op de open-source <a href="https://github.com/invictus-ir/Microsoft-Extractor-Suite" target="_blank" rel="noopener">Microsoft-Extractor-Suite</a> van Invictus IR.</p>
+            <p class="nl"><b>Vermoedt u een gehackte mailbox of een overgenomen account?</b> Onderzoek het direct vanuit uw browser. M365 Triage analyseert in enkele seconden de aanmeldgeschiedenis, de audit trail, inboxregels en misbruik van OAuth-apps. De app rangschikt de bevindingen op ernst en geeft concrete acties. U exporteert de bevindingen als CSV, JSON of PDF. Geïnspireerd op <a href="https://github.com/invictus-ir/Microsoft-Extractor-Suite" target="_blank" rel="noopener">Microsoft-Extractor-Suite</a>, de opensourcetool van Invictus IR.</p>
             <p class="en"><b>Suspect a hacked mailbox or a compromised account?</b> Investigate it right from your browser. Sign-in history, audit trail, inbox rules and OAuth abuse are analyzed in seconds, ranked by severity and paired with clear recommended actions. Export findings as CSV, JSON or PDF. Inspired by the open-source <a href="https://github.com/invictus-ir/Microsoft-Extractor-Suite" target="_blank" rel="noopener">Microsoft-Extractor-Suite</a> by Invictus IR.</p>
             <div class="hero-cta" style="margin-top:auto; padding-top:1rem">
               <a class="btn btn-primary" href="https://triage.limon-it.nl/" target="_blank" rel="noopener">Open Triage →</a>
@@ -395,12 +393,11 @@
   <footer>
     <div class="container foot">
       <a href="index.html#top" class="brand" aria-label="Limon-IT home">
-        <img class="icon-dark" src="assets/logo-mark-dark.svg?v=10" alt="">
-        <img class="icon-light" src="assets/logo-mark-light.svg?v=10" alt="">
-        <span class="wordmark">Limon-<b>IT</b></span>
+        <img class="icon-light" src="assets/logo-limon-it-light.svg?v=20" alt="Limon-IT" width="142" height="40">
+        <img class="icon-dark" src="assets/logo-limon-it-dark.svg?v=20" alt="Limon-IT" width="142" height="40">
       </a>
       <div>
-        <span class="nl">Uw Microsoft Cloud Security Specialist, vanuit Zoetermeer voor heel Nederland.</span>
+        <span class="nl">Uw specialist in Microsoft Cloud Security, vanuit Zoetermeer voor heel Nederland.</span>
         <span class="en">Your Microsoft Cloud Security specialist, based in Zoetermeer, serving all of the Netherlands.</span>
       </div>
       <div>© <span id="year"></span> Limon-IT · <a class="foot-link" href="privacy.html"><span class="nl">Privacyverklaring</span><span class="en">Privacy statement</span></a></div>
@@ -415,17 +412,17 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mqLight = window.matchMedia('(prefers-color-scheme: light)');
     const THEMES = [
-      { id: 'auto',  ico: '🌗', label: 'Auto (follows your device)' },
-      { id: 'light', ico: '☀️', label: 'Light' },
-      { id: 'dark',  ico: '🌙', label: 'Dark' },
+      { id: 'auto',  ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/> <path d="M16 12a4 4 0 0 0-4-4"/> <path d="m19 5-1.256 1.256"/> <path d="M20 12h2"/></svg>', label: 'Auto (follows your device)' },
+      { id: 'light', ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/> <path d="M12 2v2"/> <path d="M12 20v2"/> <path d="m4.93 4.93 1.41 1.41"/> <path d="m17.66 17.66 1.41 1.41"/> <path d="M2 12h2"/> <path d="M20 12h2"/> <path d="m6.34 17.66-1.41 1.41"/> <path d="m19.07 4.93-1.41 1.41"/></svg>', label: 'Light' },
+      { id: 'dark',  ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>', label: 'Dark' },
     ];
     function applyTheme(id){
       const t = THEMES.find(x => x.id === id) || THEMES[0];
       const resolved = t.id === 'auto' ? (mqLight.matches ? 'light' : 'dark') : t.id;
       root.setAttribute('data-theme', resolved);
-      themeBtn.textContent = t.ico;
+      themeBtn.innerHTML = t.ico;
       themeBtn.title = `Theme: ${t.label} — click to change`;
-      themeMeta.setAttribute('content', resolved === 'dark' ? '#12331f' : '#ffffff');
+      themeMeta.setAttribute('content', resolved === 'dark' ? '#0E1A12' : '#ffffff');
       try { localStorage.setItem('limon-theme', t.id); localStorage.removeItem('theme'); } catch { /* private mode */ }
       return t.id;
     }
