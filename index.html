@@ -5,333 +5,182 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Limon-IT - Microsoft Cloud Security & Compliance | Zoetermeer</title>
   <meta name="description" content="Limon-IT hardt uw Microsoft 365-tenant, implementeert Zero Trust-toegangscontrole en begeleidt u naar ISO 27001-, NIS2- en AVG-compliance. Veilig. Aantoonbaar. Compliant." />
-  <meta name="theme-color" content="#12331f" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=10" />
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0E1A12" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20" />
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/stijl-a.css?v=20">
   <style>
-    /* ============ Theme tokens (colours from the Limon-IT logo) ============ */
-    :root{
-      --lemon:#f7d65a;         /* logo lemon yellow */
-      --lemon-2:#f2c94c;
-      --green-deep:#12331f;    /* logo dark green */
-      --green:#1e4729;         /* logo shield green */
-      --green-soft:#8ca991;    /* logo sage */
-      --radius:16px;
-      --maxw:1120px;
-    }
-    html[data-theme="dark"]{
-      --bg:#0c1811;
-      --bg-2:#10241735;
-      --surface:#14261a;
-      --surface-2:#1a2f21;
-      --border:#26402f;
-      --ink:#eaf3ec;
-      --ink-2:#b9ccbe;
-      --muted:#8ca991;
-      --accent:var(--lemon);
-      --accent-ink:#12331f;
-      --hero-glow:radial-gradient(900px 500px at 85% -100px, #1e472955 0%, transparent 60%),
-                  radial-gradient(700px 400px at -10% 30%, #f7d65a14 0%, transparent 60%);
-      --shadow:0 10px 30px rgba(0,0,0,.35);
-      --icon-bg:#030606;
-    }
-    html[data-theme="light"]{
-      --bg:#ffffff;
-      --bg-2:#f2f7f3;
-      --surface:#ffffff;
-      --surface-2:#f2f7f3;
-      --border:#dbe7de;
-      --ink:#12331f;
-      --ink-2:#33523d;
-      --muted:#5f7a67;
-      --accent:var(--green);
-      --accent-ink:#ffffff;
-      --hero-glow:radial-gradient(900px 500px at 85% -100px, #cdeed4 0%, transparent 60%),
-                  radial-gradient(700px 400px at -10% 30%, #fdf3c9 0%, transparent 60%);
-      --shadow:0 10px 30px rgba(18,51,31,.10);
-      --icon-bg:#fdfdfd;
-    }
-
-    /* Theme-matched card icons: show the right variant per theme */
-    html[data-theme="dark"] img.icon-light{display:none}
-    html[data-theme="light"] img.icon-dark{display:none}
-
-    /* ============ Language switching ============ */
-    html.lang-nl .en{display:none !important}
-    html.lang-en .nl{display:none !important}
-
-    /* ============ Base ============ */
+    /* ============ Homepage, huisstijl A (basis in assets/stijl-a.css) ============ */
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    /* anchored sections land below the sticky header instead of hiding behind it */
     section[id],main[id]{scroll-margin-top:86px}
-    body{
-      margin:0; font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background:var(--bg); color:var(--ink); line-height:1.65;
-      transition:background .3s,color .3s;
-    }
-    img{max-width:100%; display:block}
+    body{margin:0;font-size:16px;line-height:1.6}
+    img{max-width:100%}
     a{color:inherit}
-    .container{width:min(var(--maxw), calc(100% - 2.5rem)); margin-inline:auto}
-    .section{padding:clamp(56px,8vw,96px) 0}
-    h1,h2,h3{line-height:1.15; margin:0 0 .55em; font-weight:800}
-    h1{font-size:clamp(2.1rem,5vw,3.4rem); letter-spacing:-.02em}
-    h2{font-size:clamp(1.5rem,3.2vw,2.2rem); letter-spacing:-.01em}
-    h3{font-size:1.15rem}
-    p{margin:.3rem 0 1rem; color:var(--ink-2)}
-    .eyebrow{
-      display:inline-flex; align-items:center; gap:.55rem;
-      font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-      color:var(--accent); margin-bottom:.9rem;
-    }
-    .eyebrow::before{content:""; width:26px; height:3px; border-radius:99px; background:var(--accent)}
-    .btn{
-      display:inline-flex; align-items:center; gap:.5rem;
-      padding:.85rem 1.35rem; border-radius:999px; font-weight:700; text-decoration:none;
-      border:1.5px solid transparent; transition:transform .15s, box-shadow .15s;
-    }
-    .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
-    .btn-primary{background:var(--lemon); color:var(--green-deep)}
-    .btn-ghost{border-color:var(--border); color:var(--ink); background:transparent}
-
-    /* ============ Header ============ */
-    header{
-      position:sticky; top:0; z-index:50;
-      background:color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter:blur(12px) saturate(160%);
-      border-bottom:1px solid var(--border);
-    }
-    .nav{display:flex; align-items:center; justify-content:space-between; gap:1rem; height:70px}
-    .brand{display:flex; align-items:center; gap:.65rem; font-weight:800; font-size:1.12rem; text-decoration:none; letter-spacing:-.01em}
-    .brand img{height:56px; width:auto; object-fit:contain; border-radius:10px}
-    .brand .wordmark{color:var(--ink)}
-    .brand .wordmark b{font-weight:800}
-    html[data-theme="dark"] .brand .wordmark b{color:#8fce3c}
-    html[data-theme="light"] .brand .wordmark b{color:#3f7a24}
-    .nav-links{display:flex; align-items:center; gap:.2rem; list-style:none; margin:0; padding:0}
-    .nav-links a{
-      display:block; padding:.45rem .8rem; border-radius:999px;
-      text-decoration:none; font-weight:600; font-size:.95rem; color:var(--ink-2);
-    }
-    .nav-links a:hover{background:var(--surface-2); color:var(--ink)}
-    .nav-links a.active{background:var(--accent); color:var(--accent-ink)}
-    .nav-links a.active:hover{background:var(--accent); color:var(--accent-ink)}
-    .nav-actions{display:flex; align-items:center; gap:.5rem}
-    .toggle{
-      display:inline-flex; align-items:center; justify-content:center;
-      height:38px; min-width:38px; padding:0 .6rem; border-radius:999px;
-      border:1px solid var(--border); background:var(--surface);
-      color:var(--ink); font:inherit; font-weight:700; font-size:.85rem; cursor:pointer;
-    }
-    .toggle:hover{border-color:var(--accent)}
-    .hamburger{display:none}
-
-    /* ============ Hero ============ */
-    .hero{background:var(--hero-glow), var(--bg)}
-    .hero-inner{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(2rem,5vw,4rem); align-items:center}
-    .badge{
-      display:inline-block; padding:.4rem .9rem; border-radius:999px;
-      background:var(--surface-2); border:1px solid var(--border);
-      font-size:.83rem; font-weight:600; color:var(--ink-2); margin-bottom:1.1rem;
-    }
-    .badge b{color:var(--accent)}
-    .hero-cta{display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1.4rem}
-    .hero-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--border)}
-
-    /* ============ Frameworks ============ */
-    .frameworks{background:var(--bg-2)}
-    .chips{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.5rem}
-    .chip-card{
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      padding:1.2rem 1.3rem; box-shadow:var(--shadow);
-    }
-    .chip-card strong{display:block; font-size:1.15rem; color:var(--ink); margin-bottom:.2rem}
-    .chip-card span{font-size:.88rem; color:var(--muted)}
-
-    /* ============ Services ============ */
-    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:1.6rem}
-    .card{
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      padding:1.4rem; box-shadow:var(--shadow); display:flex; flex-direction:column;
-    }
-    .card img{width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--icon-bg); border-radius:12px; margin-bottom:1rem}
-    .card .tag{
-      align-self:flex-start; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-      background:var(--lemon); color:var(--green-deep); padding:.28rem .65rem; border-radius:999px; margin-bottom:.7rem;
-    }
-    .card ul{list-style:none; margin:.4rem 0 0; padding:0}
-    .card li{padding:.28rem 0; color:var(--ink-2); font-size:.95rem}
-    .card li::before{content:"✓"; color:var(--accent); font-weight:800; margin-right:.55rem}
-
-    /* ============ Scan vs analyse ============ */
-    .duo{display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin-top:1.6rem}
-
-    /* ============ Werkwijze ============ */
-    .werkwijze-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:1.6rem; align-items:center; margin-top:1.6rem}
-    .werkwijze-visual img{width:100%; max-width:440px; display:block; margin:0 auto; border-radius:var(--radius)}
-    .steps{display:grid; gap:1rem}
-    .steps .project{align-items:flex-start}
-    .steps .project strong{display:block; color:var(--ink); font-size:1.05rem; margin-bottom:.25rem}
-    .werkwijze-result{margin:.4rem 0 0; color:var(--ink-2)}
-    .werkwijze-result strong{color:var(--accent)}
-
-    /* ============ Partners ============ */
-    .partners-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:1.6rem; align-items:center; margin-top:1.6rem}
-    .partners-visual img{width:100%; max-width:440px; display:block; margin:0 auto; border-radius:var(--radius)}
-    .partner-cards{display:grid; gap:1.2rem}
-    .partner-cards .card a{color:var(--accent); font-weight:600}
-    .duo .card em{
-      display:inline-block; font-style:normal; font-size:.8rem; font-weight:700;
-      color:var(--accent); margin-bottom:.4rem; letter-spacing:.06em; text-transform:uppercase;
-    }
-
-    /* ============ Projects ============ */
-    .projects .cards{grid-template-columns:repeat(2,1fr)}
-    .results-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:1.6rem; align-items:center; margin-top:1.6rem}
-    .results-list{display:grid; gap:1rem}
-    .results-visual img{width:100%; max-width:440px; display:block; margin:0 auto; border-radius:var(--radius)}
-    .project{
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      padding:1.1rem 1.3rem; box-shadow:var(--shadow); display:flex; gap:.9rem; align-items:baseline;
-    }
-    .project b{color:var(--accent); font-size:1.05rem}
-
-    /* ============ CTA banner ============ */
-    .cta{background:var(--green-deep); color:#eaf3ec; border-radius:var(--radius); padding:clamp(2rem,5vw,3.5rem); text-align:center; box-shadow:var(--shadow)}
-    .cta h2{color:#fff}
-    .cta p{color:#c6d6ca; max-width:640px; margin-inline:auto}
-
-    /* ============ Contact ============ */
-    .contact-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:1.2rem; margin-top:1.4rem}
-    .contact-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow)}
-    .contact-card a{color:var(--accent); font-weight:600; text-decoration:none}
-    .contact-card a:hover{text-decoration:underline}
-    .contact-card .contact-visual{width:110px; border-radius:14px; margin-bottom:.9rem}
-    .inline-ico{vertical-align:-3px; margin-right:.45rem; color:var(--accent)}
-    .contact-col{display:flex; flex-direction:column; gap:1.2rem}
-    .contact-form{display:grid; gap:.9rem; margin-top:.6rem}
-    .contact-form label{font-size:.85rem; font-weight:700; display:block; margin-bottom:.3rem}
-    .contact-form input, .contact-form select, .contact-form textarea{
-      width:100%; padding:.7rem .85rem; border-radius:10px; border:1px solid var(--border);
-      background:var(--bg-2); color:inherit; font:inherit; font-size:.95rem;
-    }
-    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus{
-      outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);
-    }
-    .contact-form textarea{min-height:130px; resize:vertical}
-    .form-status{font-size:.92rem; font-weight:600; display:none}
-    .form-status.ok{color:var(--accent); display:block}
-    .form-status.err{color:#d66; display:block}
-    .form-success{display:none; text-align:center; padding:2.2rem 1rem}
+    main a:not(.btn){color:var(--green);font-weight:600;text-decoration:none}
+    main a:not(.btn):hover{text-decoration:underline}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+    .ic{width:24px;height:24px;color:var(--gold);display:block}
+    .ring{width:52px;height:52px;flex:none;border-radius:50%;border:2px solid var(--green);background:var(--shin);display:inline-flex;align-items:center;justify-content:center}
+    .ring-l{width:64px;height:64px}.ring-l .ic{width:28px;height:28px}
+    .cap{display:block;font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--goldtx)}
+    .bar{display:block;width:56px;height:5px;border-radius:3px;background:var(--gold);margin:18px 0 0}
+    .center .bar{margin-left:auto;margin-right:auto}
+    h1,h2,h3,h4{margin:0;font-weight:800}
+    h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-top:10px}
+    h3{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+    p{margin:0}
+    .lead{font-size:18px;color:var(--muted);max-width:760px;margin:22px 0 0}
+    .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+    .sec{position:relative;padding:96px 0;overflow:hidden}
+    .sec.alt{background:var(--bg-2)}.sec.mint{background:var(--mint)}
+    .shead{margin-bottom:48px}
+    .a-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+    .a-grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+    .a-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;position:relative;min-width:0}
+    .a-card.big{padding:34px}
+    .a-card p{color:var(--muted);font-size:15.5px}
+    .a-card h3{font-size:19px}
+    .a-head{display:flex;gap:16px;align-items:center}
+    .a-head h3{font-size:24px}
+    .a-strong{color:var(--ink)!important;font-weight:700;margin-top:4px!important}
+    .a-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--goldtx);margin-top:6px}
+    .a-head .a-tag{margin-top:0}
+    .ticks{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:8px}
+    .ticks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+    .tk{width:18px;height:18px;flex:none;margin-top:3px;color:var(--green)}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600}
+    .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:block}
+    .a-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+    .a-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:4px 12px 4px 8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface)}
+    .a-chip .bl{width:18px;height:18px}
+    .bl{display:block;width:44px;height:44px}
+    .a-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .btn .ic{width:18px;height:18px;color:currentColor}
+    .blob{position:absolute;border-radius:50%;pointer-events:none}
+    .dots{position:absolute;display:grid;grid-template-columns:repeat(4,6px);gap:16px;pointer-events:none}
+    .dots i{width:6px;height:6px;border-radius:50%;background:var(--dot);display:block}
+    .circuit{position:absolute;color:var(--green);opacity:.55;pointer-events:none}
+    .shield-in{fill:var(--shin)}
+    .mobonly{display:none!important}
+    .wall{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+    .wallgrid{display:grid;grid-template-columns:repeat(5,52px);gap:14px}
+    .wb{display:block;width:52px;height:52px}
+    .wallcap{display:flex;flex-direction:column;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+    .wallcap b{color:var(--ink);font-size:18px;font-weight:800}.wallcap span{font-size:13.5px;color:var(--muted)}
+    .a-hero{position:relative;overflow:hidden;padding:88px 0 104px}
+    .a-hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;position:relative}
+    .a-hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;letter-spacing:-.035em;margin:18px 0 0}
+    .a-hero .sub{font-size:21px;font-weight:600;color:var(--ink);margin:16px 0 0;letter-spacing:-.01em}
+    .a-hero .lead{margin-top:20px}
+    .vis{position:relative;min-height:380px;display:flex;align-items:center;justify-content:center}
+    .shield{width:230px;height:auto;position:relative;filter:drop-shadow(0 18px 30px rgba(143,106,16,.25))}
+    .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+    .facts div{font-size:13.5px;color:var(--muted)}.facts b{display:block;font-size:22px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+    .a-mini{display:flex;gap:16px;align-items:flex-start}.a-mini h3{font-size:17px}.a-mini p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+    .a-card.a-mini{flex-direction:row}
+    .ribbon{display:inline-block;align-self:flex-start;background:var(--ribbon);color:var(--ink);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 12px}
+    .a-outro{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:40px}
+    .a-outro p{max-width:640px;color:var(--ink-2)}
+    .credit{font-size:14px;color:var(--muted);max-width:860px;margin:32px 0 0!important;border-top:1px solid var(--border);padding-top:20px;overflow-wrap:anywhere}
+    .a-steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+    .a-step{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;position:relative}
+    .num{font-size:13px;font-weight:800;color:var(--goldtx);letter-spacing:1.5px}
+    .a-step h3{margin:10px 0 8px}.a-step p{font-size:15px;color:var(--muted)}
+    .result{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:14px 24px;display:inline-flex;gap:12px;align-items:center;color:var(--ink);text-align:left}
+    .result .ic{flex:none}
+    .a-list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+    .a-list>div{display:flex;gap:16px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;font-size:15.5px}
+    .a-list>div:last-child{border-bottom:0}.a-list .k{font-weight:400;color:var(--muted)}
+    .a-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+    .a-two .shead{margin-bottom:28px}
+    .a-col{display:flex;flex-direction:column;gap:16px}
+    .a-p{margin:0 0 16px;color:var(--ink-2)}
+    .quote{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3;margin:28px 0 0;padding-left:20px;border-left:5px solid var(--gold)}
+    .a-more{align-self:flex-start}
+    .band{background:#16331F;color:#F3EEDB;border-radius:28px;padding:56px;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+    html[data-theme="dark"] .band{background:#1D3A26;border:1px solid var(--border)}
+    .band .cap{color:#E2BC4F}
+    .band h2{color:#FBF6E4;max-width:640px}.band p{color:#C9D6C9;max-width:640px;margin:14px 0 0;font-size:17px}
+    .band .btn-primary{background:#D9A92A;color:#16331F}
+    .a-form{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+    .a-form label{font-size:13.5px;font-weight:700;color:var(--ink);display:block;margin-bottom:6px}
+    .a-form input,.a-form select,.a-form textarea{font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink-2);min-height:48px;width:100%;min-width:0}
+    .a-form input:focus,.a-form select:focus,.a-form textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+    .a-form textarea{min-height:130px;resize:vertical}
+    .a-form .btn{align-self:flex-start;cursor:pointer;font-family:inherit}
+    .a-form .btn:disabled{opacity:.6;cursor:wait}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .a-contact{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+    .a-contact .a-mini{align-items:center}
+    .a-contact .a-tag{margin:0}
+    .a-contact .v{color:var(--ink);font-weight:600}
+    .a-contact .v a{color:var(--ink)}
+    .form-status{font-size:.92rem;font-weight:600;display:none}
+    .form-status.ok{color:var(--green);display:block}
+    .form-status.err{color:#C2410C;display:block}
+    html[data-theme="dark"] .form-status.err{color:#F59E7A}
+    .form-success{display:none;text-align:center;padding:2.2rem 1rem}
     .form-success.show{display:block}
-    .form-success .check{
-      display:inline-flex; align-items:center; justify-content:center;
-      width:64px; height:64px; border-radius:50%; margin-bottom:1rem;
-      background:var(--accent); color:var(--accent-ink);
-    }
-    .form-success h4{margin:0 0 .35rem; font-size:1.2rem; color:var(--ink)}
-    .form-success p{margin:0; color:var(--ink-2)}
+    .form-success .check{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;margin-bottom:1rem;background:var(--btn);color:var(--btntx)}
+    .form-success .check svg{width:32px;height:32px}
+    .form-success h4{margin:0 0 .35rem;font-size:1.2rem}
+    .form-success p{color:var(--ink-2)}
+    footer{padding:2.2rem 0}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+    .foot a.foot-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
-    /* ============ Footer ============ */
-    footer{border-top:1px solid var(--border); background:var(--bg-2); padding:2.2rem 0; margin-top:2rem}
-    .foot{display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.92rem}
-    .foot .brand{font-size:1rem}
-    .foot .brand img{height:48px; width:auto}
-
-    /* ============ Mobile ============ */
-    @media (max-width: 900px){
-      /* Hero: no logo on mobile, text only */
-      .hero-inner{grid-template-columns:1fr}
-      .hero-img{display:none}
-      .chips{grid-template-columns:repeat(2,1fr)}
-      .cards, .projects .cards, .duo{grid-template-columns:1fr}
-      .contact-grid{grid-template-columns:1fr}
-      /* Service cards: small cropped icon beside the title, text takes priority */
-      .cards .card{display:grid; grid-template-columns:auto 1fr; column-gap:1rem; align-items:center}
-      .cards .card img{
-        width:92px; height:92px; aspect-ratio:1; margin-bottom:0; grid-row:span 2;
-        object-fit:contain; border-radius:12px;
-      }
-      .cards .card .tag{grid-column:2; justify-self:start; align-self:end}
-      .cards .card h3{grid-column:2; margin:0.2rem 0 0}
-      .cards .card p, .cards .card ul{grid-column:1 / -1}
-      /* Partners & results: small image beside the text, text takes priority */
-      .partners-grid{grid-template-columns:112px 1fr; gap:.9rem; align-items:start}
-      .partners-visual{align-self:start; position:sticky; top:80px}
-      .partners-visual img{max-width:112px}
-      .results-grid{grid-template-columns:1fr 112px; gap:.9rem; align-items:start}
-      .results-visual{align-self:start; position:sticky; top:80px}
-      .results-visual img{max-width:112px}
-      .werkwijze-grid{grid-template-columns:112px 1fr; gap:.9rem; align-items:start}
-      .werkwijze-visual{align-self:start; position:sticky; top:80px}
-      .werkwijze-visual img{max-width:112px}
-      .nav-links{
-        display:none; position:absolute; top:70px; left:1rem; right:1rem;
-        background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-        flex-direction:column; align-items:stretch; padding:.6rem; box-shadow:var(--shadow);
-      }
-      nav.open .nav-links{display:flex}
-      .hamburger{display:inline-flex}
-    }
-    @media (max-width: 480px){
-      .chips{grid-template-columns:1fr}
-      .hero-cta .btn{width:100%; justify-content:center}
-      .partners-grid{grid-template-columns:84px 1fr}
-      .partners-visual img{max-width:84px}
-      .results-grid{grid-template-columns:1fr 84px}
-      .results-visual img{max-width:84px}
-      .werkwijze-grid{grid-template-columns:84px 1fr}
-      .werkwijze-visual img{max-width:84px}
-    }
-
-    /* ============ Tools teaser list (homepage) ============ */
-    .tool-list{display:grid; gap:.7rem; margin:1.1rem 0 0}
-    .tool-list .project{text-decoration:none; transition:transform .15s, box-shadow .15s}
-    .tool-list .project:hover{transform:translateY(-2px); box-shadow:var(--shadow); border-color:var(--accent)}
-    .tool-list .project span{color:var(--ink-2); font-size:.95rem}
-    .foot a.foot-link{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
-    .foot a.foot-link:hover{color:var(--accent)}
-
-    @media (min-width:901px){ #diensten .cards{grid-template-columns:repeat(2,1fr)} }
-    @media (min-width:901px) and (max-width:1180px){ .chips{grid-template-columns:repeat(2,1fr)} }
-    /* ============ Baselines ============ */
-    .baselines .cards{grid-template-columns:repeat(4,1fr)}
-    .baselines .card ul{margin-top:.6rem}
-    .baseline-outro{margin-top:1.4rem}
-    .baseline-cta{margin-top:1rem}
-    .baseline-credit{font-size:.85rem; color:var(--muted); margin-top:1.6rem; max-width:62rem; overflow-wrap:anywhere}
-    .nav-links a{white-space:nowrap}
-    .brand{white-space:nowrap}
-    @media (max-width:1280px) and (min-width:901px){
-      .nav-links a{padding-left:.5rem; padding-right:.5rem; font-size:.9rem}
-    }
-    @media (max-width:1180px) and (min-width:901px){
-      .baselines .cards{grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width:900px){
-      .baselines .cards{grid-template-columns:1fr}
-    }
-    @media (min-width:601px) and (max-width:900px){
-      .baselines .cards{grid-template-columns:repeat(2,1fr)}
-      .baselines .cards .card{display:block}
-      .baselines .cards .card img{width:72px; height:72px; margin-bottom:.6rem}
-    }
-    /* ============ Menu past niet: hamburger (ook op brede schermen) ============ */
-    .brand{flex-shrink:0}
-    @media (min-width:901px){ .nav-links a{padding-left:.6rem; padding-right:.6rem} }
-    @media (min-width:901px) and (max-width:1440px){ .nav-links a{font-size:.9rem} }
-    html.nav-compact .nav-links{
-      display:none; position:absolute; top:70px; left:1rem; right:1rem;
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      flex-direction:column; align-items:stretch; padding:.6rem; box-shadow:var(--shadow);
-    }
+    /* Header en menu (gelijk aan de subpagina's) */
+    header{position:sticky;top:0;z-index:50}
+    .container{margin-inline:auto}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;text-decoration:none;white-space:nowrap;flex-shrink:0}
+    .nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0}
+    .nav-links a{display:block;text-decoration:none;font-weight:600;font-size:.95rem}
+    .nav-actions{display:flex;align-items:center;gap:.5rem}
+    .toggle{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;cursor:pointer}
+    .hamburger{display:none}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;font-weight:700;text-decoration:none;border-style:solid;border-color:transparent;transition:transform .15s,box-shadow .15s}
+    .btn-ghost{border-color:var(--border)}
+    html.nav-compact .nav-links{display:none;position:absolute;left:1rem;right:1rem;background:var(--surface);border:1px solid var(--border);flex-direction:column;align-items:stretch;padding:.6rem;box-shadow:var(--shadow)}
     html.nav-compact nav.open .nav-links{display:flex}
     html.nav-compact .hamburger{display:inline-flex}
+    @media (min-width:901px) and (max-width:1440px){.nav-links a{font-size:.9rem}}
+
+    @media (max-width:900px){
+      .nav-links{display:none;position:absolute;left:1rem;right:1rem;background:var(--surface);border:1px solid var(--border);flex-direction:column;align-items:stretch;padding:.6rem;box-shadow:var(--shadow)}
+      nav.open .nav-links{display:flex}
+      .hamburger{display:inline-flex}
+      .a-hero .wrap,.a-two{grid-template-columns:1fr}
+      .vis{min-height:0;display:block}
+      .deskonly{display:none!important}
+      .wall.mobonly{display:block!important}
+      .vis>.dots,.vis>.circuit{display:none}
+      .wall{padding:16px;border-radius:20px}
+      .wallgrid{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+      .wb{width:100%;height:auto}
+      .wallcap{margin-top:12px;padding-top:10px}
+      .a-hero{padding:48px 0 56px}
+      .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+      .facts b{font-size:17px}.facts div{font-size:12.5px}
+      .a-hero h1{font-size:38px}
+      .band{padding:36px}
+      .row2{grid-template-columns:1fr}
+      .sec{padding:72px 0}
+      .sec>.circuit,.sec>.dots{display:none}
+      .wrap{padding:0 20px}
+      .a-card,.a-card.big{padding:24px}
+      .a-head h3{font-size:21px}
+      .result{border-radius:18px}
+    }
+    @media (max-width:480px){
+      .a-cta .btn{width:100%;justify-content:center}
+      .a-hero .sub{font-size:18px}
+    }
   </style>
 </head>
 <body>
@@ -340,9 +189,8 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand" aria-label="Limon-IT home">
-        <img class="icon-dark" src="assets/logo-mark-dark.svg?v=10" alt="">
-        <img class="icon-light" src="assets/logo-mark-light.svg?v=10" alt="">
-        <span class="wordmark">Limon-<b>IT</b></span>
+        <img class="icon-light" src="assets/logo-limon-it-light.svg?v=20" alt="Limon-IT" width="142" height="40">
+        <img class="icon-dark" src="assets/logo-limon-it-dark.svg?v=20" alt="Limon-IT" width="142" height="40">
       </a>
       <nav id="site-nav">
         <ul class="nav-links">
@@ -360,505 +208,53 @@
       </nav>
       <div class="nav-actions">
         <button class="toggle" id="lang-toggle" aria-label="Switch language">EN</button>
-        <button class="toggle" id="theme-toggle" aria-label="Switch theme">🌗</button>
-        <button class="toggle hamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">☰</button>
+        <button class="toggle" id="theme-toggle" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/> <path d="M16 12a4 4 0 0 0-4-4"/> <path d="m19 5-1.256 1.256"/> <path d="M20 12h2"/></svg></button>
+        <button class="toggle hamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="top">
-
-    <!-- ============ Hero ============ -->
-    <section id="hero" class="hero section">
-      <div class="container hero-inner">
-        <div>
-          <span class="badge"><b>●</b> Security &amp; Compliance · Zero Trust</span>
-          <h1>
-            <span class="nl">Veilig. Aantoonbaar. Compliant.</span>
-            <span class="en">Secure. Provable. Compliant.</span>
-          </h1>
-          <p class="nl">Zero Trust is geen hype, maar de enige logische reactie op de cyberdreigingen van vandaag. Wij beveiligen uw Microsoft 365-omgeving met Zero Trust-toegangscontroles en stemmen uw beveiligingsaanpak af op erkende frameworks zoals de CIS Controls.</p>
-          <p class="en">Zero Trust is not a buzzword. It is the only sensible response to the cyber threats of today. We secure your Microsoft 365 environment by implementing Zero Trust access controls and aligning your security posture with industry-recognized frameworks such as the CIS Controls.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#contact"><span class="nl">Plan een security-check →</span><span class="en">Book a security check →</span></a>
-            <a class="btn btn-ghost" href="#contact"><span class="nl">Vraag een tenant-analyse aan</span><span class="en">Request a tenant analysis</span></a>
-          </div>
-        </div>
-        <div class="hero-img">
-          <img class="icon-dark" src="assets/logo-full-dark.svg?v=10" alt="Limon-IT - Your CyberSecurity Partner" />
-          <img class="icon-light" src="assets/logo-full-light.svg?v=10" alt="Limon-IT - Your CyberSecurity Partner" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Compliance frameworks ============ -->
-    <section id="frameworks" class="frameworks section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Compliance-frameworks</span><span class="en">Compliance frameworks</span></span>
-        <h2>
-          <span class="nl">Wij kennen de eisen. U krijgt de bewijzen.</span>
-          <span class="en">We know the requirements. You get the evidence.</span>
-        </h2>
-        <p class="nl">Van Zero Trust-architectuur tot CIS-benchmarks, de AVG en NIS2. Wij begeleiden u gestructureerd naar het doel.</p>
-        <p class="en">From Zero Trust architecture to CIS benchmarks, the GDPR and NIS2. We guide you to the goal, step by step.</p>
-        <div class="chips">
-          <div class="chip-card"><strong>Zero Trust</strong><span class="nl">Nooit vertrouwen, altijd verifiëren: elke gebruiker, elk apparaat en elke sessie wordt expliciet gecontroleerd, volgens Microsoft best practices.</span><span class="en">Never trust, always verify: every user, device and session is explicitly validated, following Microsoft best practices.</span></div>
-          <div class="chip-card"><strong>Center for Internet Security (CIS)</strong><span class="nl">Wereldwijd erkende benchmarks: concrete, meetbare beveiligingsinstellingen voor uw Microsoft 365-omgeving.</span><span class="en">Globally recognized benchmarks: concrete, measurable security settings for your Microsoft 365 environment.</span></div>
-          <div class="chip-card"><strong>AVG / GDPR</strong><span class="nl">Europese privacywetgeving: wij richten uw tenant zó in dat persoonsgegevens aantoonbaar beschermd zijn en compliant worden verwerkt.</span><span class="en">European privacy law: we configure your tenant so personal data is demonstrably protected and processed in compliance.</span></div>
-          <div class="chip-card"><strong>NIS2 / Cbw</strong><span class="nl">Sinds 15 augustus 2026 geldt de Cyberbeveiligingswet. Ook leveranciers moeten dan aantonen dat hun beveiliging op orde is. Wij helpen u met dat ketenbewijs.</span><span class="en">The Dutch Cybersecurity Act (Cbw, NIS2) has applied since 15 August 2026. Suppliers must also show that their security is in order. We help you build that supply-chain evidence.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Services ============ -->
-    <section id="diensten" class="section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Onze security-diensten</span><span class="en">Our security services</span></span>
-        <h2>
-          <span class="nl">Wat wij concreet beveiligen</span>
-          <span class="en">What we actually secure</span>
-        </h2>
-        <p class="nl">Geen algemene security-beloftes. Concrete maatregelen die uw tenant echt beveiligen.</p>
-        <p class="en">No generic security promises. Concrete measures that truly secure your tenant.</p>
-
-        <div class="cards">
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/zero-trust-entra-id-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/zero-trust-entra-id-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Ontwerp &amp; uitrol</span><span class="en">Design &amp; rollout</span></span>
-            <h3><span class="nl">Microsoft 365 beveiligen met onze baselines</span><span class="en">Securing Microsoft 365 with our baselines</span></h3>
-            <p class="nl">Wij richten identiteit, apparaten, e-mail, netwerk en gegevens in volgens Zero Trust, met onze geteste baselines. Welke baselines er zijn, leest u <a href="#baselines">hieronder</a>.</p>
-            <p class="en">We configure identity, devices, email, network and data following Zero Trust, using our tested baselines. You can read which baselines there are <a href="#baselines">below</a>.</p>
-            <ul>
-              <li><span class="nl">Ontwerp afgestemd op uw licenties (SMB of MKB+)</span><span class="en">Design matched to your licences (SMB or MKB+)</span></li>
-              <li><span class="nl">Uitrol in een vaste volgorde, eerst bij testgroepen</span><span class="en">Rollout in a fixed order, test groups first</span></li>
-              <li><span class="nl">Controle van uw inrichting met een script</span><span class="en">Your configuration checked with a script</span></li>
-              <li><span class="nl">Documentatie, kennisoverdracht en decharge</span><span class="en">Documentation, knowledge transfer and sign-off</span></li>
-              <li><span class="nl">Ook Defender for Identity en Defender for Cloud Apps</span><span class="en">Also Defender for Identity and Defender for Cloud Apps</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/security-monitoring-response-dark.svg?v=10" alt="Security monitoring & response" />
-            <img class="icon-light" src="assets/icons/security-monitoring-response-light.svg?v=10" alt="Security monitoring & response" />
-            <span class="tag"><span class="nl">Forensisch onderzoek &amp; response</span><span class="en">Forensics &amp; response</span></span>
-            <h3><span class="nl">Digitaal Forensisch Onderzoek &amp; Incident Response</span><span class="en">Digital Forensics &amp; Incident Response</span></h3>
-            <p class="nl">Wanneer zich een beveiligingsincident voordoet, telt iedere minuut. Wij identificeren, dammen in en onderzoeken cyberincidenten, van eerste detectie tot overdracht.</p>
-            <p class="en">When a security incident occurs, every minute counts. We identify, contain and investigate cyber incidents, from initial detection to handover.</p>
-            <ul>
-              <li><span class="nl">Forensisch onderzoek met Defender XDR &amp; Sentinel</span><span class="en">Forensic investigation with Defender XDR &amp; Sentinel</span></li>
-              <li><span class="nl">Bewijsverzameling &amp; oorzaakanalyse</span><span class="en">Evidence collection &amp; root-cause analysis</span></li>
-              <li><span class="nl">Containment &amp; herstel bij ransomware, phishing en gecompromitteerde accounts</span><span class="en">Containment &amp; recovery from ransomware, phishing and compromised accounts</span></li>
-              <li><span class="nl">Directe samenwerking met uw Incident Response-partner</span><span class="en">Seamless cooperation with your Incident Response partner</span></li>
-              <li><span class="nl">Structurele versterking na het incident</span><span class="en">Structural hardening after the incident</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/awareness-training-dark.svg?v=10" alt="Security awareness training" />
-            <img class="icon-light" src="assets/icons/awareness-training-light.svg?v=10" alt="Security awareness training" />
-            <span class="tag"><span class="nl">Medewerkers</span><span class="en">People</span></span>
-            <h3>Security awareness training</h3>
-            <p class="nl">De mens is het grootste beveiligingsrisico, maar ook de grootste kracht. Wij trainen uw medewerkers praktijkgericht en duurzaam.</p>
-            <p class="en">People are the biggest security risk, but also the greatest strength. We train your employees hands-on and sustainably.</p>
-            <ul>
-              <li><span class="nl">Phishing-simulaties</span><span class="en">Phishing simulations</span></li>
-              <li><span class="nl">Interactieve online trainingen</span><span class="en">Interactive online training</span></li>
-              <li><span class="nl">Geautomatiseerde campagnes</span><span class="en">Automated training campaigns</span></li>
-              <li><span class="nl">Bewijs voor compliance-audits</span><span class="en">Evidence for compliance audits</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/proven-results-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/proven-results-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Vanaf voorjaar 2027</span><span class="en">From spring 2027</span></span>
-            <h3><span class="nl">NIS2-ketenbewijs voor het mkb</span><span class="en">NIS2 supply-chain evidence for SMBs</span></h3>
-            <p class="nl">Valt uw klant onder de Cyberbeveiligingswet (NIS2)? Dan vraagt die klant u als leverancier om bewijs dat uw beveiliging op orde is. Wij helpen u dat bewijs op te bouwen en bij te houden, vanuit uw eigen Microsoft 365-tenant.</p>
-            <p class="en">Is your customer covered by the Dutch Cybersecurity Act (NIS2)? Then that customer will ask you, as a supplier, for evidence that your security is in order. We help you build and maintain that evidence, from your own Microsoft 365 tenant.</p>
-            <ul>
-              <li><span class="nl">Nulmeting van uw beveiliging</span><span class="en">Baseline measurement of your security</span></li>
-              <li><span class="nl">Bewijs dat in uw eigen tenant blijft</span><span class="en">Evidence that stays in your own tenant</span></li>
-              <li><span class="nl">Toegang met alleen leesrechten</span><span class="en">Read-only access</span></li>
-              <li><span class="nl">Hulp bij vragenlijsten van uw klanten</span><span class="en">Help with your customers' questionnaires</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Security scan vs tenant analyse ============ -->
-    <section id="scan-vs-analyse" class="frameworks section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Wat past bij u?</span><span class="en">Which one fits you?</span></span>
-        <h2>
-          <span class="nl">Security-scan of tenant-analyse?</span>
-          <span class="en">Security scan or tenant analysis?</span>
-        </h2>
-        <p class="nl">Beide geven inzicht in de beveiliging van uw Microsoft 365-omgeving, maar verschillen in diepgang. De scan is de snelle foto, de analyse de volledige röntgenfoto.</p>
-        <p class="en">Both give insight into the security of your Microsoft 365 environment, but they differ in depth. The scan is the quick snapshot; the analysis is the full X-ray.</p>
-
-        <div class="duo">
-          <article class="card">
-            <em><span class="nl">Snel eerste inzicht</span><span class="en">Quick first insight</span></em>
-            <h3>Security-scan</h3>
-            <p class="nl">Een geautomatiseerde, snelle meting van uw huidige beveiligingsniveau. Ideaal als eerste kennismaking: binnen één dag weet u waar u staat, zonder impact op uw omgeving.</p>
-            <p class="en">An automated, rapid measurement of your current security level. Ideal as a first step: within one day you know where you stand, with zero impact on your environment.</p>
-            <ul>
-              <li><span class="nl">Microsoft Secure Score-meting</span><span class="en">Microsoft Secure Score measurement</span></li>
-              <li><span class="nl">Controle van de belangrijkste basisinstellingen (MFA, legacy authenticatie, admin-rollen)</span><span class="en">Check of key baseline settings (MFA, legacy authentication, admin roles)</span></li>
-              <li><span class="nl">Overzicht van de grootste risico's op hoofdlijnen</span><span class="en">High-level overview of your biggest risks</span></li>
-              <li><span class="nl">Quick wins die u direct kunt doorvoeren</span><span class="en">Quick wins you can apply immediately</span></li>
-              <li><span class="nl">Resultaat binnen 1 werkdag</span><span class="en">Results within 1 business day</span></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <em><span class="nl">Volledig beeld &amp; plan</span><span class="en">Complete picture &amp; plan</span></em>
-            <h3><span class="nl">Tenant-analyse</span><span class="en">Tenant analysis</span></h3>
-            <p class="nl">Een diepgaand, handmatig onderzoek van uw complete Microsoft 365-tenant door een specialist. Elke configuratie wordt getoetst aan Zero Trust en CIS, inclusief een concreet stappenplan.</p>
-            <p class="en">An in-depth, manual review of your entire Microsoft 365 tenant by a specialist. Every configuration is assessed against Zero Trust and CIS, including a concrete roadmap.</p>
-            <ul>
-              <li><span class="nl">Volledige review van Entra ID, Intune, Defender en Purview</span><span class="en">Full review of Entra ID, Intune, Defender and Purview</span></li>
-              <li><span class="nl">Toetsing aan Zero Trust en CIS-benchmarks</span><span class="en">Assessment against Zero Trust and CIS benchmarks</span></li>
-              <li><span class="nl">Rapport met kwetsbaarheden en de impact per bevinding</span><span class="en">Report with vulnerabilities and the impact of each finding</span></li>
-              <li><span class="nl">Geprioriteerd maatregelenplan met stappenplan</span><span class="en">Prioritised action plan with roadmap</span></li>
-              <li><span class="nl">Resultaat binnen 72 uur, persoonlijk toegelicht</span><span class="en">Results within 72 hours, explained in person</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Projects ============ -->
-    <!-- ============ Werkwijze ============ -->
-
-    <!-- ============ Baselines ============ -->
-    <section id="baselines" class="section baselines">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Onze baselines</span><span class="en">Our baselines</span></span>
-        <h2><span class="nl">E&eacute;n vaste, geteste inrichting per onderdeel van Microsoft 365</span><span class="en">One fixed, tested configuration per Microsoft 365 component</span></h2>
-        <p class="nl">Een baseline is onze standaardinrichting van &eacute;&eacute;n onderdeel van Microsoft 365, zoals aanmelden, beheerdersrechten of e-mail. Wij werken met 16 baselines die op elkaar zijn afgestemd. Wij rollen ze in een vaste volgorde uit en controleren uw inrichting daarna met een script. Van bijna elke baseline zijn er twee varianten: <strong>SMB</strong> voor organisaties met Microsoft 365 Business Premium, en <strong>MKB+</strong> voor grotere organisaties of organisaties met strengere eisen.</p>
-        <p class="en">A baseline is our standard configuration of one Microsoft 365 component, such as sign-in, admin rights or email. We work with 16 baselines that are aligned with each other. We roll them out in a fixed order and then check your configuration with a script. Almost every baseline comes in two variants: <strong>SMB</strong> for organisations with Microsoft 365 Business Premium, and <strong>MKB+</strong> for larger organisations or organisations with stricter requirements.</p>
-        <div class="cards">
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/werkwijze-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/werkwijze-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Fundament</span><span class="en">Foundation</span></span>
-            <h3><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></h3>
-            <p class="nl">Legt het fundament van uw tenant: noodaccounts, beheeraccounts, DNS en de instellingen zonder eigen baseline. Bepaalt ook de volgorde van alle baselines.</p>
-            <p class="en">Lays the foundation of your tenant: emergency access accounts, admin accounts, DNS and the settings without a baseline of their own. Also sets the order of all baselines.</p>
-            <ul><li><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/zero-trust-entra-id-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/zero-trust-entra-id-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Identiteit</span><span class="en">Identity</span></span>
-            <h3><span class="nl">Aanmelden en beheerrechten</span><span class="en">Sign-in and admin rights</span></h3>
-            <p class="nl">Bepaalt wie zich mag aanmelden en onder welke voorwaarden. Beheerders krijgen hun rechten alleen tijdelijk en per taak. Rechten en gastgebruikers worden periodiek beoordeeld.</p>
-            <p class="en">Decides who may sign in and under which conditions. Admins get their rights only temporarily and per task. Rights and guest users are reviewed periodically.</p>
-            <ul><li>Conditional Access</li><li>PIM-Buddy</li><li>Access Review</li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/defender-xdr-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/defender-xdr-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Apparaten</span><span class="en">Devices</span></span>
-            <h3><span class="nl">Werkplekken en servers</span><span class="en">Workplaces and servers</span></h3>
-            <p class="nl">Richt Windows-apparaten, Macs en Cloud PC's in, inclusief Defender for Endpoint, en beschermt werkapps op eigen telefoons. Beveiligt ook uw Windows- en Linux-servers.</p>
-            <p class="en">Configures Windows devices, Macs and Cloud PCs, including Defender for Endpoint, and protects work apps on personal phones. Also secures your Windows and Linux servers.</p>
-            <ul><li>Intune (Windows, macOS, BYOD)</li><li>Defender for Servers</li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/contact-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/contact-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Mail en samenwerken</span><span class="en">Mail &amp; collaboration</span></span>
-            <h3><span class="nl">E-mail, Teams en bestanden</span><span class="en">Email, Teams and files</span></h3>
-            <p class="nl">Beschermt e-mail, Teams en bestanden tegen phishing, spam en malware. Brengt groepen, Teams, SharePoint en OneDrive op orde voordat u Copilot invoert.</p>
-            <p class="en">Protects email, Teams and files against phishing, spam and malware. Gets groups, Teams, SharePoint and OneDrive in order before you roll out Copilot.</p>
-            <ul><li>Defender for Office 365</li><li><span class="nl">Samenwerking</span><span class="en">Collaboration</span></li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/cis-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/cis-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Netwerk</span><span class="en">Network</span></span>
-            <h3><span class="nl">Compliant netwerk</span><span class="en">Compliant network</span></h3>
-            <p class="nl">Stuurt het Microsoft-verkeer via het netwerk van Microsoft. Een gestolen token werkt dan niet buiten het netwerk van uw organisatie.</p>
-            <p class="en">Routes Microsoft traffic through Microsoft's network. A stolen token then no longer works outside your organisation's network.</p>
-            <ul><li>Global Secure Access</li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/purview-data-compliance-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/purview-data-compliance-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Gegevens</span><span class="en">Data</span></span>
-            <h3><span class="nl">Labelen, lekken voorkomen, bewaren</span><span class="en">Label, prevent leaks, retain</span></h3>
-            <p class="nl">Labelt documenten naar gevoeligheid, voorkomt dat gevoelige gegevens weglekken via e-mail, Teams of de werkplek, en legt vast hoe lang gegevens bewaard blijven.</p>
-            <p class="en">Labels documents by sensitivity, prevents sensitive data from leaking via email, Teams or the workplace, and sets how long data is retained.</p>
-            <ul><li>Information Protection</li><li>Data Loss Prevention</li><li>Endpoint DLP</li><li>Data Retention</li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/security-monitoring-response-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/security-monitoring-response-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Detectie en respons</span><span class="en">Detection &amp; response</span></span>
-            <h3><span class="nl">Logboeken en incidenten</span><span class="en">Logs and incidents</span></h3>
-            <p class="nl">Bewaart de belangrijkste logboeken twaalf maanden en bereidt uw tenant voor op een beveiligingsincident.</p>
-            <p class="en">Keeps the most important logs for twelve months and prepares your tenant for a security incident.</p>
-            <ul><li>Sentinel</li><li><span class="nl">Incidentrespons</span><span class="en">Incident response</span></li></ul>
-          </article>
-          <article class="card">
-            <img class="icon-dark" src="assets/icons/security-assessment-dark.svg?v=10" alt="" />
-            <img class="icon-light" src="assets/icons/security-assessment-light.svg?v=10" alt="" />
-            <span class="tag"><span class="nl">Toetsen</span><span class="en">Assess</span></span>
-            <h3><span class="nl">Hoe veilig is uw tenant?</span><span class="en">How secure is your tenant?</span></h3>
-            <p class="nl">Onze <a href="#scan-vs-analyse">tenant-analyse</a> meet met alleen leesrechten hoe veilig uw tenant is ingericht. Per bevinding ziet u welke baseline die oplost.</p>
-            <p class="en">Our <a href="#scan-vs-analyse">tenant analysis</a> measures how securely your tenant is configured, with read-only access. For each finding you see which baseline resolves it.</p>
-            <ul><li>Security Assessment</li></ul>
-          </article>
-        </div>
-        <p class="nl baseline-outro">Bij elke baseline hoort een beschrijving, een projectvoorstel en een decharge waarmee u de uitrol goedkeurt. Vraag gerust welke baselines bij uw organisatie passen.</p>
-        <p class="en baseline-outro">Every baseline comes with a description, a project proposal and a sign-off document with which you approve the rollout. Feel free to ask which baselines suit your organisation.</p>
-        <div class="baseline-cta"><a class="btn btn-primary" href="#contact"><span class="nl">Bespreek welke baselines bij u passen &rarr;</span><span class="en">Discuss which baselines suit you &rarr;</span></a></div>
-        <p class="nl baseline-credit">Een deel van onze baselines bouwt voort op openbare communitybaselines. De Conditional Access-baseline MKB+ (Joey Verlinden+) is gebaseerd op de <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline van Joey Verlinden</a> (MIT-licentie). De Intune-baselines voor Windows en macOS bouwen voort op <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Onze toevoegingen, de manier van uitrollen en de documentatie zijn van Limon-IT.</p>
-        <p class="en baseline-credit">Some of our baselines build on public community baselines. The Conditional Access baseline MKB+ (Joey Verlinden+) is based on the <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline by Joey Verlinden</a> (MIT licence). The Intune baselines for Windows and macOS build on <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Our additions, the rollout method and the documentation belong to Limon-IT.</p>
-      </div>
-    </section>
-
-    <section id="werkwijze" class="section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Onze werkwijze</span><span class="en">How we work</span></span>
-        <h2><span class="nl">Van kennismaking tot overdracht</span><span class="en">From first meeting to handover</span></h2>
-        <p class="nl">Elk succesvol project begint met het begrijpen van uw organisatie. Wij geloven in een gestructureerde en transparante aanpak die leidt tot praktische en meetbare resultaten. Vanaf het eerste gesprek tot en met de overdracht werken we nauw samen met uw team aan een veilige en toekomstbestendige Microsoft-omgeving.</p>
-        <p class="en">Every successful project starts with understanding your organisation. We believe in a structured, transparent approach that leads to practical, measurable results. From the first conversation through to handover, we work closely with your team towards a secure, future-proof Microsoft environment.</p>
-        <div class="werkwijze-grid">
-          <div class="werkwijze-visual">
-            <img class="icon-dark" src="assets/icons/werkwijze-dark.svg?v=10" alt="Onze werkwijze" />
-            <img class="icon-light" src="assets/icons/werkwijze-light.svg?v=10" alt="Onze werkwijze" />
-          </div>
-          <div class="steps">
-            <div class="project"><b>–</b><span><strong class="nl">Kennismaken &amp; Luisteren</strong><strong class="en">Meet &amp; Listen</strong><span class="nl">We bespreken uw organisatie, de huidige uitdagingen en de gewenste resultaten. Ook kijken we naar eerdere initiatieven en stellen we de juiste vragen, ook als die kritisch zijn, om de echte risico's en kansen in beeld te brengen.</span><span class="en">We discuss your organisation, current challenges and desired outcomes. We also review previous initiatives and ask the right questions, including the critical ones, to reveal the real risks and opportunities.</span></span></div>
-            <div class="project"><b>–</b><span><strong class="nl">Analyseren &amp; Beoordelen</strong><strong class="en">Analyse &amp; Assess</strong><span class="nl">We brengen uw Microsoft-omgeving, beveiligingsniveau en processen in kaart. Door knelpunten en verbeterkansen te identificeren ontstaat een helder uitgangspunt voor een succesvolle implementatie.</span><span class="en">We map your Microsoft environment, security posture and processes. Identifying bottlenecks and opportunities creates a clear starting point for a successful implementation.</span></span></div>
-            <div class="project"><b>–</b><span><strong class="nl">Ontwerpen &amp; Implementeren</strong><strong class="en">Design &amp; Implement</strong><span class="nl">Samen bepalen we de juiste aanpak. Of het nu gaat om Zero Trust, Microsoft Defender, Intune of Entra ID, wij ontwerpen en implementeren een oplossing volgens Microsoft best practices, met minimale impact op de dagelijkse bedrijfsvoering.</span><span class="en">Together we determine the right approach. Whether it concerns Zero Trust, Microsoft Defender, Intune or Entra ID, we design and implement a solution following Microsoft best practices, with minimal impact on daily operations.</span></span></div>
-            <div class="project"><b>–</b><span><strong class="nl">Overdragen &amp; Optimaliseren</strong><strong class="en">Hand over &amp; Optimise</strong><span class="nl">Na de implementatie leveren we duidelijke documentatie, verzorgen we kennisoverdracht en controleren we of alles naar verwachting functioneert. Zo kan uw organisatie zelfstandig verder, met de zekerheid dat wij beschikbaar blijven voor optimalisatie en ondersteuning.</span><span class="en">After implementation we deliver clear documentation, provide knowledge transfer and verify that everything works as expected. Your organisation can move forward independently, knowing we remain available for optimisation and support.</span></span></div>
-            <p class="werkwijze-result"><span class="nl"><strong>Resultaat:</strong> een veilige, goed gedocumenteerde Microsoft-omgeving die klaar is voor de toekomst.</span><span class="en"><strong>The result:</strong> a secure, well-documented Microsoft environment that is ready for the future.</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projecten" class="projects section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Geselecteerde opdrachten</span><span class="en">Selected engagements</span></span>
-        <h2><span class="nl">Bewezen resultaten</span><span class="en">Proven results</span></h2>
-        <div class="results-grid">
-          <div class="results-list">
-            <div class="project"><b>–</b><span class="nl">Internationale zoetwarenfabrikant (45.000+ medewerkers): Microsoft Defender, Intune, Entra ID &amp; Zero Trust</span><span class="en">International confectionery manufacturer (45,000+ employees): Microsoft Defender, Intune, Entra ID &amp; Zero Trust</span></div>
-            <div class="project"><b>–</b><span class="nl">Landelijke onderwijsorganisatie: Intune &amp; Defender for Endpoint</span><span class="en">National education organization: Intune &amp; Defender for Endpoint</span></div>
-            <div class="project"><b>–</b><span class="nl">Facilitaire dienstverlener: Microsoft Defender, Intune en Identity Security</span><span class="en">Facility services provider: Microsoft Defender, Intune and Identity Security</span></div>
-            <div class="project"><b>–</b><span class="nl">IT managed services provider: implementatie Microsoft Security Platform</span><span class="en">IT managed services provider: Microsoft Security Platform implementation</span></div>
-            <div class="project"><b>–</b><span class="nl">Executive search- &amp; consultancyorganisatie: Endpoint- en Identity Security</span><span class="en">Executive search &amp; consultancy organization: Endpoint and Identity Security</span></div>
-            <div class="hero-cta" style="margin-top:1rem"><a class="btn btn-ghost" href="cv.html"><span class="nl">Bekijk het volledige cv →</span><span class="en">View the full CV →</span></a></div>
-          </div>
-          <div class="results-visual">
-            <img class="icon-dark" src="assets/icons/proven-results-dark.svg?v=10" alt="Bewezen resultaten" />
-            <img class="icon-light" src="assets/icons/proven-results-light.svg?v=10" alt="Bewezen resultaten" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Tools ============ -->
-    <section id="tools" class="frameworks section">
-      <div class="container">
-        <span class="eyebrow">Tools</span>
-        <h2><span class="nl">Gratis tools van Limon-IT</span><span class="en">Free tools by Limon-IT</span></h2>
-        <p class="nl">Naast onze dienstverlening ontwikkelen wij eigen, <b>gratis</b> apps voor iedereen die een Microsoft 365-omgeving beheert of beveiligt. Ze draaien volledig in uw browser met alleen-lezen Microsoft Graph-machtigingen — er verlaat geen data uw sessie.</p>
-        <p class="en">Alongside our services we build our own <b>free</b> apps for anyone managing or securing a Microsoft 365 environment. They run entirely in your browser with read-only Microsoft Graph permissions — no data ever leaves your session.</p>
-        <div class="partners-grid">
-          <div class="partners-visual">
-            <img class="icon-dark" src="assets/icons/triage-dark.svg?v=11" alt="M365 Triage" />
-            <img class="icon-light" src="assets/icons/triage-light.svg?v=11" alt="M365 Triage" />
-          </div>
-          <div>
-            <article class="card">
-              <span class="tag"><span class="nl">Incident Response</span><span class="en">Incident Response</span></span>
-              <h3>M365 Triage</h3>
-              <p class="nl"><b>Vermoedt u een gehackte mailbox of gecompromitteerd account?</b> M365 Triage onderzoekt sign-in-historie, audit trail, inbox-regels en OAuth-misbruik direct vanuit uw browser, rangschikt bevindingen op ernst en geeft concrete aanbevolen acties. Exporteer als CSV, JSON of PDF.</p>
-              <p class="en"><b>Suspect a hacked mailbox or compromised account?</b> M365 Triage investigates sign-in history, audit trail, inbox rules and OAuth abuse right from your browser, ranks findings by severity and gives clear recommended actions. Export as CSV, JSON or PDF.</p>
-              <div class="hero-cta" style="margin-top:.8rem">
-                <a class="btn btn-primary" href="https://triage.limon-it.nl/" target="_blank" rel="noopener">Open M365 Triage →</a>
-                <a class="btn btn-ghost" href="https://triage.limon-it.nl/?demo=1" target="_blank" rel="noopener"><span class="nl">Bekijk de demo</span><span class="en">View the demo</span></a>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="hero-cta" style="margin-top:1.4rem">
-          <a class="btn btn-ghost" href="tools.html"><span class="nl">Bekijk al onze gratis tools →</span><span class="en">See all our free tools →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Partners ============ -->
-    <section id="partners" class="section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Samenwerkende partners</span><span class="en">Collaboration partners</span></span>
-        <h2><span class="nl">Samen sterker</span><span class="en">Stronger together</span></h2>
-        <p class="nl">Door onze kennis te bundelen kunnen wij organisaties volledig ondersteunen: van de inrichting van een moderne en productieve werkplek tot het implementeren van geavanceerde beveiligingsmaatregelen binnen Microsoft 365. Denk hierbij aan Microsoft Intune, Entra ID, Microsoft Defender XDR, Microsoft Sentinel, Conditional Access en Zero Trust.</p>
-        <p class="en">By combining our knowledge we can support organisations end-to-end: from setting up a modern, productive workplace to implementing advanced security measures within Microsoft 365, including Microsoft Intune, Entra ID, Microsoft Defender XDR, Microsoft Sentinel, Conditional Access and Zero Trust.</p>
-        <p class="nl">Voor onze gezamenlijke klanten betekent dit één geïntegreerde aanpak, korte communicatielijnen en een team van specialisten dat nauw samenwerkt om veilige, stabiele en toekomstbestendige IT-omgevingen te realiseren.</p>
-        <p class="en">For our joint customers this means one integrated approach, short lines of communication and a team of specialists working closely together to deliver secure, stable and future-proof IT environments.</p>
-        <div class="partners-grid">
-          <div class="partners-visual">
-            <img class="icon-dark" src="assets/icons/collaboration-dark.svg?v=10" alt="Samenwerking" />
-            <img class="icon-light" src="assets/icons/collaboration-light.svg?v=10" alt="Samenwerking" />
-          </div>
-          <div class="partner-cards">
-            <article class="card">
-              <h3>CloudFellows</h3>
-              <p class="nl">CloudFellows levert onze baselines onder eigen naam aan haar klanten. Limon-IT ontwikkelt en onderhoudt de baselines. Kijk ook eens op <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
-              <p class="en">CloudFellows delivers our baselines to its customers under its own name. Limon-IT develops and maintains the baselines. Also visit <a href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl</a>.</p>
-            </article>
-            <article class="card">
-              <h3>Senior IT Consultancy</h3>
-              <p class="nl">Limon-IT werkt nauw samen met Senior IT Consultancy om organisaties een complete Microsoft-oplossing te bieden. Waar Senior IT Consultancy zich richt op het ontwerpen, implementeren en beheren van moderne werkplekken en Microsoft 365-omgevingen, brengt Limon-IT diepgaande expertise op het gebied van Microsoft Security, Zero Trust en digitale weerbaarheid. Kijk ook eens op <a href="https://senioritconsultancy.nl/" target="_blank" rel="noopener">senioritconsultancy.nl</a>.</p>
-              <p class="en">Limon-IT works closely with Senior IT Consultancy to offer organisations a complete Microsoft solution. While Senior IT Consultancy focuses on designing, implementing and managing modern workplaces and Microsoft 365 environments, Limon-IT brings in-depth expertise in Microsoft Security, Zero Trust and digital resilience. Also visit <a href="https://senioritconsultancy.nl/" target="_blank" rel="noopener">senioritconsultancy.nl</a>.</p>
-            </article>
-            <article class="card">
-              <h3>DOVILO</h3>
-              <p class="nl">Voor vraagstukken over hybride cloudoplossingen of regulier beheer werken wij samen met Dovilo om deze vraag te vervullen. Kijk ook eens op hun website <a href="https://www.dovilo.eu" target="_blank" rel="noopener">www.dovilo.eu</a>.</p>
-              <p class="en">For hybrid cloud solutions or day-to-day managed services we partner with Dovilo to meet that demand. Also visit their website at <a href="https://www.dovilo.eu" target="_blank" rel="noopener">www.dovilo.eu</a>.</p>
-            </article>
-            <article class="card">
-              <h3><span class="nl">ZZP-netwerk</span><span class="en">Freelance network</span></h3>
-              <p class="nl">Om de groeiende vraag naar Microsoft Cloud-specialisten te vervullen werken wij veel samen met een groep zzp'ers om de vraag in deze krappe arbeidsmarkt te vervullen.</p>
-              <p class="en">To meet the growing demand for Microsoft Cloud specialists we frequently collaborate with a group of freelancers to fulfil demand in this tight labour market.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Over ons ============ -->
-    <section id="over-ons" class="frameworks section">
-      <div class="container">
-        <span class="eyebrow"><span class="nl">Over ons</span><span class="en">About us</span></span>
-        <h2><span class="nl">Over Limon-IT</span><span class="en">About Limon-IT</span></h2>
-        <div class="partners-grid">
-          <div class="partners-visual">
-            <img class="icon-dark" src="assets/icons/about-us-dark.svg?v=10" alt="Over Limon-IT" />
-            <img class="icon-light" src="assets/icons/about-us-light.svg?v=10" alt="About Limon-IT" />
-          </div>
-          <div>
-            <p class="nl">Limon-IT is opgericht in 2013 en heeft zich sinds 2020 volledig gespecialiseerd in de Microsoft Cloud (Azure) en de Microsoft Security-stack. Met een sterke focus op Microsoft 365 Security, Zero Trust en Identity &amp; Endpoint Security helpen wij organisaties hun digitale weerbaarheid te vergroten met praktische, toekomstbestendige oplossingen.</p>
-            <p class="en">Limon-IT was founded in 2013 and has specialised fully in the Microsoft Security stack since 2020. With a strong focus on Microsoft Cloud (Azure) and Microsoft 365 Security, Zero Trust and Identity &amp; Endpoint Security, we help organisations strengthen their digital resilience with practical, future-proof solutions.</p>
-            <p class="nl">Limon-IT is opgericht en wordt geleid door Mihai Monte, Microsoft Security Consultant met ruime ervaring in het ontwerpen, implementeren en optimaliseren van Microsoft-beveiligingsoplossingen. Als zelfstandig specialist bent u verzekerd van één vast aanspreekpunt, korte communicatielijnen en persoonlijke betrokkenheid gedurende het gehele traject.</p>
-            <p class="en">Limon-IT was founded and is led by Mihai Monte, a Microsoft Security Consultant with extensive experience in designing, implementing and optimising Microsoft security solutions. As an independent specialist, you are assured of one dedicated point of contact, short lines of communication and personal involvement throughout the entire engagement.</p>
-            <p class="nl">Voor specialistische vraagstukken en grotere projecten werkt Limon-IT nauw samen met een zorgvuldig geselecteerd netwerk van ervaren partners. Hierdoor kunnen wij organisaties van iedere omvang ondersteunen, zonder concessies te doen aan kwaliteit, flexibiliteit of persoonlijke aandacht.</p>
-            <p class="en">For specialist challenges and larger projects, Limon-IT works closely with a carefully selected network of experienced partners. This allows us to support organisations of any size, without compromising on quality, flexibility or personal attention.</p>
-            <p><strong><span class="nl">Persoonlijk waar het kan, schaalbaar waar het moet. Dat is de kracht van Limon-IT.</span><span class="en">Personal where possible, scalable where needed. That is the strength of Limon-IT.</span></strong></p>
-            <p>
-              <a href="https://www.linkedin.com/in/mmonte/" target="_blank" rel="noopener" aria-label="LinkedIn - Mihai Monte" style="display:inline-flex; align-items:center; gap:.5rem; color:var(--accent); font-weight:600; text-decoration:none">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-                <span class="nl">Volg Mihai Monte op LinkedIn</span><span class="en">Follow Mihai Monte on LinkedIn</span>
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CTA banner ============ -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="cta">
-          <h2>
-            <span class="nl">Weet u hoe veilig uw Microsoft 365-tenant echt is?</span>
-            <span class="en">Do you know how secure your Microsoft 365 tenant really is?</span>
-          </h2>
-          <p class="nl">Plan nu uw gratis security-check. Binnen 72 uur ontvangt u een heldere inschatting van uw beveiliging, zonder vakjargon.</p>
-          <p class="en">Book your free security check now. Within 72 hours you will receive a clear assessment of your security posture, no jargon.</p>
-          <a class="btn btn-primary" href="#contact">
-            <span class="nl">Gratis security-check aanvragen →</span><span class="en">Request a free security check →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Contact ============ -->
-    <section id="contact" class="section" style="padding-top:0">
-      <div class="container">
-        <span class="eyebrow">Contact</span>
-        <h2><span class="nl">We denken graag met u mee</span><span class="en">Happy to think along with you</span></h2>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <img class="icon-dark contact-visual" src="assets/icons/contact-dark.svg?v=10" alt="Contact" />
-            <img class="icon-light contact-visual" src="assets/icons/contact-light.svg?v=10" alt="Contact" />
-            <h3><span class="nl">Stuur ons een bericht</span><span class="en">Send us a message</span></h3>
-            <p class="nl">Vragen over onze diensten, werkwijze of hoe Limon-IT uw organisatie kan helpen? Vul het formulier in en we reageren snel.</p>
-            <p class="en">Questions about our services, our approach or how Limon-IT can help your organisation? Fill in the form and we will get back to you shortly.</p>
-            <form id="contact-form" class="contact-form">
-              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-              <div>
-                <label for="cf-name"><span class="nl">Naam</span><span class="en">Name</span></label>
-                <input id="cf-name" type="text" name="name" required autocomplete="name">
-              </div>
-              <div>
-                <label for="cf-email">E-mail</label>
-                <input id="cf-email" type="email" name="email" required autocomplete="email">
-              </div>
-              <div>
-                <label for="cf-subject"><span class="nl">Onderwerp</span><span class="en">Subject</span></label>
-                <select id="cf-subject" name="subject" required>
-                  <option data-nl="Gratis security-check" data-en="Free security check">Gratis security-check</option>
-                  <option data-nl="Tenant-analyse" data-en="Tenant analysis">Tenant-analyse</option>
-                  <option data-nl="Algemene vraag" data-en="General question">Algemene vraag</option>
-                </select>
-              </div>
-              <div>
-                <label for="cf-message"><span class="nl">Bericht</span><span class="en">Message</span></label>
-                <textarea id="cf-message" name="message" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">
-                <span class="nl">Verstuur bericht →</span><span class="en">Send message →</span>
-              </button>
-              <p class="form-status" id="form-status" role="status"></p>
-            </form>
-            <div class="form-success" id="form-success" role="status">
-              <span class="check"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <h4><span class="nl">Uw bericht is verzonden!</span><span class="en">Your message has been sent!</span></h4>
-              <p><span class="nl">Bedankt voor uw bericht. We nemen snel contact met u op.</span><span class="en">Thank you for reaching out. We will get back to you shortly.</span></p>
-            </div>
-          </div>
-          <div class="contact-col">
-            <div class="contact-card">
-              <h3><span class="nl">Direct contact</span><span class="en">Direct contact</span></h3>
-              <p>
-                <svg class="inline-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><strong><span class="nl">Telefoon</span><span class="en">Phone</span>:</strong> <a href="tel:+31612447920">+31 6 12447920</a><br>
-                <svg class="inline-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><strong><span class="nl">Locatie</span><span class="en">Location</span>:</strong> <span class="nl">Zoetermeer, Nederland</span><span class="en">Zoetermeer, the Netherlands</span><br>
-                <svg class="inline-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><strong><span class="nl">BTW-nr</span><span class="en">VAT no.</span>:</strong> NL004839162B33<br>
-                <svg class="inline-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg><strong>KVK:</strong> 90758501
-              </p>
-            </div>
-            <div class="contact-card">
-              <h3>Privacy</h3>
-              <p class="nl">We gaan zorgvuldig met uw gegevens om. Gegevens uit het contactformulier worden uitsluitend gebruikt om uw bericht te beantwoorden. Deze website plaatst geen tracking-cookies.</p>
-              <p class="en">We handle your data with care. Contact form data is used solely to respond to your message. This website does not use tracking cookies.</p>
-              <p><a href="privacy.html" style="color:var(--accent); font-weight:600; text-decoration:none"><span class="nl">Lees onze privacyverklaring →</span><span class="en">Read our privacy statement →</span></a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="hero" class="a-hero">
+<div class="blob" style="width:720px;height:720px;right:-220px;top:-260px;background:var(--blobB)"></div>
+<div class="blob" style="width:460px;height:460px;left:-200px;bottom:-260px;background:var(--blobA)"></div>
+<div class="wrap"><div>
+<span class="pill"><i></i><span class="nl">Security en compliance · Zero Trust</span><span class="en">Security &amp; compliance · Zero Trust</span></span>
+<span class="cap" style="margin-top:28px">Microsoft 365 Security · Zoetermeer</span>
+<h1><span class="nl">Veilig. Aantoonbaar. Compliant.</span><span class="en">Secure. Provable. Compliant.</span></h1>
+<p class="sub"><span class="nl">Uw specialist in Microsoft Cloud Security</span><span class="en">Your Microsoft Cloud Security specialist</span></p>
+<span class="bar"></span>
+<p class="lead"><span class="nl">Zero Trust is geen hype. Het is het logische antwoord op de cyberdreigingen van nu. Wij beveiligen uw Microsoft 365-omgeving met Zero Trust-toegangscontroles en stemmen uw beveiliging af op erkende frameworks, zoals de CIS Controls.</span><span class="en">Zero Trust is not a buzzword. It is the logical answer to today’s cyber threats. We secure your Microsoft 365 environment with Zero Trust access controls and align your security with recognised frameworks such as the CIS Controls.</span></p>
+<div class="a-cta"><a class="btn btn-primary" href="#contact" data-subject="0"><span class="nl">Plan een gratis security-scan</span><span class="en">Book a free security scan</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-ghost" href="#contact" data-subject="1"><span class="nl">Vraag een Security Assessment aan</span><span class="en">Request a Security Assessment</span></a></div>
+<div class="facts"><div><b><span class="nl">Sinds 2013</span><span class="en">Since 2013</span></b><span class="nl">zelfstandig specialist</span><span class="en">independent specialist</span></div><div><b>Zero Trust</b><span class="nl">getoetst aan CIS</span><span class="en">assessed against CIS</span></div><div><b><span class="nl">SMB en MKB+</span><span class="en">SMB and MKB+</span></b><span class="nl">twee varianten</span><span class="en">two variants</span></div></div>
+</div>
+<div class="vis"><div class="dots" aria-hidden="true" style="right:8px;top:0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="circuit" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="left:-30px;bottom:30px;width:170px"><path d="M0 20 H40 L60 5 H120"/><path d="M0 35 H55 L75 55 H120"/><path d="M0 50 H30"/><circle cx="40" cy="20" r="2.5" fill="currentColor"/><circle cx="55" cy="35" r="2.5" fill="currentColor"/><circle cx="30" cy="50" r="2.5" fill="currentColor"/></svg>
+<div class="blob deskonly" style="width:300px;height:300px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)"></div>
+<svg class="shield deskonly" viewBox="0 0 200 230" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CC55"/><stop offset="1" stop-color="#B8861A"/></linearGradient></defs><path d="M100 6 L188 34 V112 C188 166 150 204 100 224 C50 204 12 166 12 112 V34 Z" fill="url(#gs)"/><path class="shield-in" d="M100 24 L172 47 V112 C172 157 141 189 100 206 C59 189 28 157 28 112 V47 Z"/><path d="M66 116 l24 24 l46 -50" fill="none" stroke="url(#gs)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="wall mobonly" role="img" aria-label="20 baselines"><div class="wallgrid"><img class="wb icon-light" src="assets/baselines/Tenant-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Tenant-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/CA-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/CA-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/PIM-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/PIM-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/AccessReview-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/AccessReview-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Passkey-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Passkey-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Intune-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Intune-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/MDE-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/MDE-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/VPM-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/VPM-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/MDS-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/MDS-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/MDA-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/MDA-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/MDO-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/MDO-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Samenwerking-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Samenwerking-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/MIP-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/MIP-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/DLP-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/DLP-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/EDLP-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/EDLP-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/DataRetention-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/DataRetention-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Backup-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Backup-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Archive-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Archive-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/Sentinel-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/Sentinel-dark.svg?v=20" alt="" width="52" height="52"><img class="wb icon-light" src="assets/baselines/SecurityAssessment-light.svg?v=20" alt="" width="52" height="52"><img class="wb icon-dark" src="assets/baselines/SecurityAssessment-dark.svg?v=20" alt="" width="52" height="52"></div><div class="wallcap"><b>20 baselines</b><span><span class="nl">één familie, één vaste werkwijze</span><span class="en">one family, one fixed approach</span></span></div></div></div></div></section>
+<section id="frameworks" class="sec alt"><div class="dots" aria-hidden="true" style="right:40px;top:40px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap"><div class="shead"><span class="cap"><span class="nl">Compliance-frameworks</span><span class="en">Compliance frameworks</span></span><h2><span class="nl">Wij kennen de eisen. U krijgt de bewijzen.</span><span class="en">We know the requirements. You get the evidence.</span></h2><span class="bar"></span><p class="lead"><span class="nl">Van Zero Trust-architectuur tot CIS-benchmarks, de AVG en NIS2: wij begeleiden u stap voor stap naar het doel.</span><span class="en">From Zero Trust architecture to CIS benchmarks, the GDPR and NIS2: we guide you to the goal, step by step.</span></p></div><div class="a-grid"><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/> <circle cx="18" cy="19" r="3"/> <circle cx="6" cy="5" r="3"/></svg></span><h3 style="margin-top:6px">Zero Trust</h3><p><span class="nl">Nooit vertrouwen, altijd verifiëren. Wij controleren elke gebruiker, elk apparaat en elke sessie expliciet, volgens de best practices van Microsoft.</span><span class="en">Never trust, always verify. We explicitly check every user, every device and every session, following Microsoft best practices.</span></p></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><h3 style="margin-top:6px">Center for Internet Security (CIS)</h3><p><span class="nl">Wereldwijd erkende benchmarks: concrete, meetbare beveiligingsinstellingen voor uw Microsoft 365-omgeving.</span><span class="en">Globally recognised benchmarks: concrete, measurable security settings for your Microsoft 365 environment.</span></p></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3 style="margin-top:6px"><span class="nl">AVG</span><span class="en">GDPR</span></h3><p><span class="nl">Europese privacywetgeving. Wij richten uw tenant zo in dat u persoonsgegevens aantoonbaar beschermt en volgens de regels verwerkt.</span><span class="en">European privacy law. We configure your tenant so that you demonstrably protect personal data and process it according to the rules.</span></p></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/> <path d="M14 18v-7"/> <path d="M18 18v-7"/> <path d="M3 22h18"/> <path d="M6 18v-7"/></svg></span><h3 style="margin-top:6px"><span class="nl">NIS2 en Cbw</span><span class="en">NIS2 and Cbw</span></h3><p><span class="nl">Sinds 15 augustus 2026 geldt de Cyberbeveiligingswet (Cbw). Ook leveranciers moeten aantonen dat hun beveiliging op orde is. Wij helpen u met dat ketenbewijs.</span><span class="en">The Dutch Cybersecurity Act (Cbw) has applied since 15 August 2026. Suppliers must also show that their security is in order. We help you build that supply-chain evidence.</span></p></article></div></div></section>
+<section id="diensten" class="sec"><div class="blob" style="width:520px;height:520px;right:-260px;top:120px;background:var(--blobA)"></div><div class="wrap"><div class="shead"><span class="cap"><span class="nl">Onze security-diensten</span><span class="en">Our security services</span></span><h2><span class="nl">Wat wij concreet beveiligen</span><span class="en">What we actually secure</span></h2><span class="bar"></span><p class="lead"><span class="nl">Geen algemene beloftes, maar concrete maatregelen die uw tenant echt beveiligen.</span><span class="en">Not generic promises, but concrete measures that truly secure your tenant.</span></p></div><div class="a-grid g2"><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/> <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/> <path d="M2 12a10 10 0 0 1 18-6"/> <path d="M2 16h.01"/> <path d="M21.8 16c.2-2 .131-5.354 0-6"/> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/> <path d="M8.65 22c.21-.66.45-1.32.57-2"/> <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span class="a-tag"><span class="nl">Ontwerp en uitrol</span><span class="en">Design and rollout</span></span><h3><span class="nl">Microsoft 365 beveiligen met onze baselines</span><span class="en">Securing Microsoft 365 with our baselines</span></h3><p><span class="nl">Wij richten identiteit, apparaten, e-mail, netwerk en gegevens in volgens Zero Trust, met onze geteste baselines. Welke baselines er zijn, leest u <a href="#baselines">hieronder</a>.</span><span class="en">We configure identity, devices, email, network and data following Zero Trust, using our tested baselines. Our baselines are listed <a href="#baselines">below</a>.</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Ontwerp afgestemd op uw licenties (SMB of MKB+)</span><span class="en">Design matched to your licences (SMB or MKB+)</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Uitrol in een vaste volgorde, eerst bij testgroepen</span><span class="en">Rollout in a fixed order, test groups first</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Controle van uw inrichting met een script</span><span class="en">Your configuration checked with a script</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Documentatie, kennisoverdracht en decharge</span><span class="en">Documentation, knowledge transfer and sign-off</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">In MKB+ ook Defender for Identity en Defender for Cloud Apps</span><span class="en">In MKB+ also Defender for Identity and Defender for Cloud Apps</span></span></li></ul></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/> <path d="M21 12h1"/> <path d="M18.5 4.5 18 5"/> <path d="M2 12h1"/> <path d="M12 2v1"/> <path d="m4.929 4.929.707.707"/> <path d="M12 12v6"/></svg></span><span class="a-tag"><span class="nl">Forensisch onderzoek en respons</span><span class="en">Forensics and response</span></span><h3><span class="nl">Digitaal forensisch onderzoek en incident response</span><span class="en">Digital forensics and incident response</span></h3><p><span class="nl">Bij een beveiligingsincident telt iedere minuut. Wij sporen cyberincidenten op, dammen ze in en onderzoeken ze, van eerste detectie tot overdracht.</span><span class="en">When a security incident occurs, every minute counts. We identify, contain and investigate cyber incidents, from initial detection to handover.</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Forensisch onderzoek met Defender XDR en Sentinel</span><span class="en">Forensic investigation with Defender XDR and Sentinel</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Bewijs verzamelen en de oorzaak analyseren</span><span class="en">Evidence collection and root-cause analysis</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Inperken en herstellen bij ransomware, phishing en overgenomen accounts</span><span class="en">Containment and recovery from ransomware, phishing and compromised accounts</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Directe samenwerking met uw incidentresponsepartner</span><span class="en">Direct cooperation with your incident response partner</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Structureel versterken na het incident</span><span class="en">Structural hardening after the incident</span></span></li></ul></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/> <circle cx="10" cy="8" r="5"/> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span><span class="a-tag"><span class="nl">Medewerkers</span><span class="en">People</span></span><h3>Security awareness training</h3><p><span class="nl">De mens is het grootste beveiligingsrisico, maar ook de grootste kracht. Wij trainen uw medewerkers praktisch en blijvend.</span><span class="en">People are the biggest security risk, but also the greatest strength. We train your employees in a practical and lasting way.</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Phishingsimulaties</span><span class="en">Phishing simulations</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Interactieve onlinetrainingen</span><span class="en">Interactive online training</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Geautomatiseerde campagnes</span><span class="en">Automated campaigns</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Bewijs voor compliance-audits</span><span class="en">Evidence for compliance audits</span></span></li></ul></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="m14 20 2 2 4-4"/></svg></span><span class="a-tag"><span class="nl">Vanaf voorjaar 2027</span><span class="en">From spring 2027</span></span><h3><span class="nl">NIS2-ketenbewijs voor het mkb</span><span class="en">NIS2 supply-chain evidence for SMBs</span></h3><p><span class="nl">Valt uw klant onder de Cyberbeveiligingswet (NIS2)? Dan vraagt die klant u als leverancier om bewijs dat uw beveiliging op orde is. Wij helpen u dat bewijs op te bouwen en bij te houden, vanuit uw eigen Microsoft 365-tenant.</span><span class="en">Is your customer covered by the Dutch Cybersecurity Act (NIS2)? Then that customer will ask you, as a supplier, for evidence that your security is in order. We help you build and maintain that evidence, from your own Microsoft 365 tenant.</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Nulmeting van uw beveiliging</span><span class="en">Baseline measurement of your security</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Bewijs dat in uw eigen tenant blijft</span><span class="en">Evidence that stays in your own tenant</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Toegang met alleen leesrechten</span><span class="en">Read-only access</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Hulp bij vragenlijsten van uw klanten</span><span class="en">Help with your customers’ questionnaires</span></span></li></ul></article></div></div></section>
+<section id="scan-vs-analyse" class="sec mint"><svg class="circuit" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="right:60px;top:70px;width:180px"><path d="M0 20 H40 L60 5 H120"/><path d="M0 35 H55 L75 55 H120"/><path d="M0 50 H30"/><circle cx="40" cy="20" r="2.5" fill="currentColor"/><circle cx="55" cy="35" r="2.5" fill="currentColor"/><circle cx="30" cy="50" r="2.5" fill="currentColor"/></svg><div class="wrap"><div class="shead"><span class="cap"><span class="nl">Wat past bij u?</span><span class="en">Which one fits you?</span></span><h2><span class="nl">Security-scan of Security Assessment?</span><span class="en">Security scan or Security Assessment?</span></h2><span class="bar"></span><p class="lead"><span class="nl">Beide geven inzicht in de beveiliging van uw Microsoft 365-omgeving, maar ze verschillen in diepgang. De security-scan is de snelle foto. De Security Assessment is de volledige röntgenfoto, met een stappenplan op basis van onze baselines.</span><span class="en">Both give insight into the security of your Microsoft 365 environment, but they differ in depth. The security scan is the quick snapshot. The Security Assessment is the full X-ray, with a roadmap based on our baselines.</span></p></div><div class="a-grid g2 a-duo"><article class="a-card"><div class="a-head"><span class="ring ring-l"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/> <path d="M17 3h2a2 2 0 0 1 2 2v2"/> <path d="M21 17v2a2 2 0 0 1-2 2h-2"/> <path d="M7 21H5a2 2 0 0 1-2-2v-2"/> <circle cx="12" cy="12" r="3"/> <path d="m16 16-1.9-1.9"/></svg></span><div><span class="a-tag"><span class="nl">Gratis eerste inzicht</span><span class="en">Free first insight</span></span><h3><span class="nl">Security-scan</span><span class="en">Security scan</span></h3></div></div><p><span class="nl">Een snelle, geautomatiseerde meting van uw huidige beveiligingsniveau. Ideaal als eerste kennismaking: binnen één werkdag weet u waar u staat, zonder gevolgen voor uw omgeving.</span><span class="en">A quick, automated measurement of your current security level. Ideal as a first introduction: within one business day you will know where you stand, without any impact on your environment.</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Meting van de Microsoft Secure Score</span><span class="en">Microsoft Secure Score measurement</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Controle van de belangrijkste basisinstellingen (MFA, verouderde aanmeldmethoden, beheerdersrollen)</span><span class="en">Check of the key basic settings (MFA, legacy authentication, admin roles)</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Overzicht van de grootste risico's op hoofdlijnen</span><span class="en">High-level overview of your biggest risks</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Quick wins die u direct kunt doorvoeren</span><span class="en">Quick wins you can apply right away</span></span></li></ul><span class="ribbon"><span class="nl">Gratis · resultaat binnen één werkdag</span><span class="en">Free · results within one business day</span></span></article><article class="a-card"><div class="a-head"><span class="ring ring-l"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/> <path d="M4 6h.01"/> <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/> <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/> <path d="M12 18h.01"/> <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/> <circle cx="12" cy="12" r="2"/> <path d="m13.41 10.59 5.66-5.66"/></svg></span><div><span class="a-tag"><span class="nl">Tenantanalyse · volledig beeld en plan</span><span class="en">Tenant analysis · full picture and plan</span></span><h3>Security Assessment</h3></div></div><p><span class="nl">Onze vaste methode om te meten hoe veilig uw tenant is ingericht. De meting leest alleen en wijzigt niets. Elke bevinding verwijst naar de baseline die haar oplost. Zo is het rapport meteen het stappenplan.</span><span class="en">Our fixed method for measuring how securely your tenant is configured. The measurement only reads and changes nothing. Every finding points to the baseline that resolves it, so the report is also the roadmap.</span></p><p class="a-strong"><span class="nl">Wat u extra krijgt ten opzichte van de scan</span><span class="en">What you get on top of the scan</span></p><ul class="ticks"><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Toetsing aan de CIS Microsoft 365 Foundations Benchmark, de Microsoft Secure Score en onze 20 baselines</span><span class="en">Assessment against the CIS Microsoft 365 Foundations Benchmark, the Microsoft Secure Score and our 20 baselines</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Aanbevolen instellingen voor Entra ID en Exchange Online (EIDSCA en ORCA, met Maester)</span><span class="en">Recommended settings for Entra ID and Exchange Online (EIDSCA and ORCA, with Maester)</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">MKB+: ook CIS-niveau 2, de CISA-baselines (SCuBA) en de Zero Trust Assessment van Microsoft</span><span class="en">MKB+: also CIS level 2, the CISA baselines (SCuBA) and Microsoft’s Zero Trust Assessment</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Eigen appkoppeling met alleen leesrechten, die zich aanmeldt met een certificaat</span><span class="en">A dedicated app registration with read-only rights that signs in with a certificate</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Rapport met een score per onderdeel en een stappenplan in de volgorde waarin wij uitrollen</span><span class="en">Report with a score per component and a roadmap in the order in which we roll out</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Klankbordsessie over bewuste afwijkingen (MKB+: twee sessies en een bespreking met het management)</span><span class="en">Sounding-board session on deliberate deviations (MKB+: two sessions and a meeting with management)</span></span></li><li><svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="nl">Jaarlijkse herhaling, vergeleken met de vorige meting</span><span class="en">Repeated yearly and compared with the previous measurement</span></span></li></ul><span class="ribbon"><span class="nl">SMB en MKB+ · persoonlijk toegelicht</span><span class="en">SMB and MKB+ · explained in person</span></span></article></div></div></section>
+<section id="baselines" class="sec alt"><div class="blob" style="width:560px;height:560px;left:-300px;top:-200px;background:var(--blobB)"></div><div class="dots" aria-hidden="true" style="right:48px;top:56px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap"><div class="shead"><span class="cap"><span class="nl">Onze baselines</span><span class="en">Our baselines</span></span><h2><span class="nl">Eén vaste, geteste inrichting per onderdeel van Microsoft 365</span><span class="en">One fixed, tested configuration per Microsoft 365 component</span></h2><span class="bar"></span><p class="lead"><span class="nl">Een baseline is onze standaardinrichting van één onderdeel van Microsoft 365, zoals aanmelden, beheerrechten of e-mail. Wij werken met 20 baselines die op elkaar zijn afgestemd. Wij rollen ze in een vaste volgorde uit en controleren uw inrichting daarna met een script. Van bijna elke baseline zijn er twee varianten: <strong>SMB</strong> voor organisaties met Microsoft 365 Business Premium, en <strong>MKB+</strong> voor grotere organisaties of organisaties met strengere eisen.</span><span class="en">A baseline is our standard configuration of one Microsoft 365 component, such as sign-in, admin rights or email. We work with 20 baselines that are aligned with each other. We roll them out in a fixed order and then check your configuration with a script. Almost every baseline comes in two variants: <strong>SMB</strong> for organisations with Microsoft 365 Business Premium, and <strong>MKB+</strong> for larger organisations or organisations with stricter requirements.</span></p></div><div class="a-grid"><article class="a-card"><img class="bl icon-light" src="assets/baselines/Tenant-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/Tenant-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Fundament</span><span class="en">Foundation</span></span><h3><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></h3><p><span class="nl">Legt het fundament van uw tenant: noodaccounts, beheeraccounts, DNS en de instellingen zonder eigen baseline. Bepaalt ook de volgorde van alle baselines.</span><span class="en">Lays the foundation of your tenant: emergency access accounts, admin accounts, DNS and the settings without a baseline of their own. Also sets the order of all baselines.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Tenant-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Tenant-dark.svg?v=20" alt="" width="18" height="18"><span class="nl">Tenant inrichten</span><span class="en">Tenant setup</span></span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/CA-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/CA-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Identiteit</span><span class="en">Identity</span></span><h3><span class="nl">Aanmelden en beheerrechten</span><span class="en">Sign-in and admin rights</span></h3><p><span class="nl">Bepaalt wie zich mag aanmelden en onder welke voorwaarden, met passkeys in plaats van wachtwoorden. Met Global Secure Access werkt een gestolen token niet buiten het compliant netwerk. Beheerders krijgen hun rechten alleen tijdelijk en per taak.</span><span class="en">Decides who may sign in and under which conditions, with passkeys instead of passwords. With Global Secure Access a stolen token does not work outside the compliant network. Admins get their rights only temporarily and per task.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/CA-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/CA-dark.svg?v=20" alt="" width="18" height="18">Conditional Access</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/GSA-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/GSA-dark.svg?v=20" alt="" width="18" height="18"><span class="nl">met Global Secure Access</span><span class="en">with Global Secure Access</span></span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Passkey-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Passkey-dark.svg?v=20" alt="" width="18" height="18">Passkey</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/PIM-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/PIM-dark.svg?v=20" alt="" width="18" height="18">PIM-Buddy</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/AccessReview-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/AccessReview-dark.svg?v=20" alt="" width="18" height="18">Access Review</span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/Intune-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/Intune-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Apparaten</span><span class="en">Devices</span></span><h3><span class="nl">Werkplekken</span><span class="en">Endpoints</span></h3><p><span class="nl">Richt Windows-apparaten, Macs en Cloud PC's in en beschermt werkapps op eigen telefoons. Defender beveiligt de apparaten, en updates en patches komen automatisch en op tijd.</span><span class="en">Configures Windows devices, Macs and Cloud PCs and protects work apps on personal phones. Defender secures the devices, and updates and patches arrive automatically and on time.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Intune-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Intune-dark.svg?v=20" alt="" width="18" height="18">Intune (Windows, macOS, BYOD)</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/MDE-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/MDE-dark.svg?v=20" alt="" width="18" height="18">Defender for Endpoint</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/VPM-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/VPM-dark.svg?v=20" alt="" width="18" height="18"><span class="nl">Vulnerability- en patchmanagement</span><span class="en">Vulnerability and patch management</span></span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/MDS-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/MDS-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Servers en cloudapps</span><span class="en">Servers and cloud apps</span></span><h3><span class="nl">Servers en cloudapps</span><span class="en">Servers and cloud apps</span></h3><p><span class="nl">Beveiligt uw Windows- en Linux-servers, in uw eigen netwerk en in de cloud. In MKB+ ziet u ook welke cloudapps en AI-diensten medewerkers gebruiken, en bepaalt u per app of die is toegestaan.</span><span class="en">Secures your Windows and Linux servers, on your own network and in the cloud. In MKB+ you also see which cloud apps and AI services employees use, and you decide per app whether it is allowed.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/MDS-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/MDS-dark.svg?v=20" alt="" width="18" height="18">Defender for Servers</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/MDA-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/MDA-dark.svg?v=20" alt="" width="18" height="18">Defender for Cloud Apps (MKB+)</span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/MDO-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/MDO-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Mail en samenwerken</span><span class="en">Mail and collaboration</span></span><h3><span class="nl">E-mail, Teams en bestanden</span><span class="en">Email, Teams and files</span></h3><p><span class="nl">Beschermt e-mail, Teams en bestanden tegen phishing, spam en malware. Brengt groepen, Teams, SharePoint en OneDrive op orde voordat u Copilot invoert.</span><span class="en">Protects email, Teams and files against phishing, spam and malware. Gets groups, Teams, SharePoint and OneDrive in order before you roll out Copilot.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/MDO-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/MDO-dark.svg?v=20" alt="" width="18" height="18">Defender for Office 365</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Samenwerking-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Samenwerking-dark.svg?v=20" alt="" width="18" height="18"><span class="nl">Samenwerking</span><span class="en">Collaboration</span></span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/MIP-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/MIP-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Gegevens</span><span class="en">Data</span></span><h3><span class="nl">Labelen en lekken voorkomen</span><span class="en">Labelling and leak prevention</span></h3><p><span class="nl">Labelt documenten en e-mails naar gevoeligheid en voorkomt dat gevoelige gegevens weglekken via e-mail, Teams, SharePoint of de werkplek.</span><span class="en">Labels documents and emails by sensitivity and prevents sensitive data from leaking via email, Teams, SharePoint or endpoints.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/MIP-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/MIP-dark.svg?v=20" alt="" width="18" height="18">Information Protection</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/DLP-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/DLP-dark.svg?v=20" alt="" width="18" height="18">Data Loss Prevention</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/EDLP-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/EDLP-dark.svg?v=20" alt="" width="18" height="18">Endpoint DLP</span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/Backup-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/Backup-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Gegevens</span><span class="en">Data</span></span><h3><span class="nl">Bewaren, back-up en archief</span><span class="en">Retention, backup and archive</span></h3><p><span class="nl">Legt vast hoe lang gegevens bewaard blijven, maakt een back-up van e-mail, bestanden en tenantinstellingen, en archiveert inactieve sites en teams.</span><span class="en">Sets how long data is retained, backs up email, files and tenant settings, and archives inactive sites and teams.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/DataRetention-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/DataRetention-dark.svg?v=20" alt="" width="18" height="18">Data Retention</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Backup-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Backup-dark.svg?v=20" alt="" width="18" height="18"><span class="nl">Back-up</span><span class="en">Backup</span></span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Archive-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Archive-dark.svg?v=20" alt="" width="18" height="18">Archive</span></div></article><article class="a-card"><img class="bl icon-light" src="assets/baselines/SecurityAssessment-light.svg?v=20" alt="" width="44" height="44"><img class="bl icon-dark" src="assets/baselines/SecurityAssessment-dark.svg?v=20" alt="" width="44" height="44"><span class="a-tag"><span class="nl">Detectie en toetsen</span><span class="en">Detection and assessment</span></span><h3><span class="nl">Bewaken en meten</span><span class="en">Monitor and measure</span></h3><p><span class="nl">Bewaart de belangrijkste logboeken twaalf maanden en bewaakt ze. De <a href="#scan-vs-analyse">Security Assessment</a> meet met alleen leesrechten hoe veilig uw tenant is en noemt per bevinding de baseline die haar oplost.</span><span class="en">Keeps the most important logs for twelve months and monitors them. The <a href="#scan-vs-analyse">Security Assessment</a> uses read-only access to measure how secure your tenant is and names, for each finding, the baseline that resolves it.</span></p><div class="a-chips"><span class="a-chip"><img class="bl icon-light" src="assets/baselines/Sentinel-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/Sentinel-dark.svg?v=20" alt="" width="18" height="18">Sentinel</span><span class="a-chip"><img class="bl icon-light" src="assets/baselines/SecurityAssessment-light.svg?v=20" alt="" width="18" height="18"><img class="bl icon-dark" src="assets/baselines/SecurityAssessment-dark.svg?v=20" alt="" width="18" height="18">Security Assessment</span></div></article></div><div class="a-outro"><p><span class="nl">Bij elke baseline horen een beschrijving, een projectvoorstel en een decharge waarmee u de uitrol goedkeurt. Vraag gerust welke baselines bij uw organisatie passen.</span><span class="en">Every baseline comes with a description, a project proposal and a sign-off document with which you approve the rollout. Feel free to ask which baselines suit your organisation.</span></p><a class="btn btn-primary" href="#contact"><span class="nl">Bespreek welke baselines bij u passen</span><span class="en">Discuss which baselines suit you</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a></div><p class="credit"><span class="nl">Een deel van onze baselines bouwt voort op openbare communitybaselines. De Conditional Access-baseline MKB+ (Joey Verlinden+) is gebaseerd op de <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline van Joey Verlinden</a> (MIT-licentie). De Intune-baselines voor Windows en macOS bouwen voort op <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Onze toevoegingen, de manier van uitrollen en de documentatie zijn van Limon-IT.</span><span class="en">Some of our baselines build on public community baselines. The Conditional Access baseline MKB+ (Joey Verlinden+) is based on the <a href="https://github.com/j0eyv/ConditionalAccessBaseline" target="_blank" rel="noopener">Conditional Access Baseline by Joey Verlinden</a> (MIT licence). The Intune baselines for Windows and macOS build on <a href="https://github.com/SkipToTheEndpoint/OpenIntuneBaseline" target="_blank" rel="noopener">OpenIntuneBaseline</a> (GPL-3.0). Our additions, the rollout method and the documentation belong to Limon-IT.</span></p></div></section>
+<section id="werkwijze" class="sec"><svg class="circuit" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="left:40px;top:60px;width:170px"><path d="M0 20 H40 L60 5 H120"/><path d="M0 35 H55 L75 55 H120"/><path d="M0 50 H30"/><circle cx="40" cy="20" r="2.5" fill="currentColor"/><circle cx="55" cy="35" r="2.5" fill="currentColor"/><circle cx="30" cy="50" r="2.5" fill="currentColor"/></svg><div class="wrap"><div class="shead center"><span class="cap"><span class="nl">Onze werkwijze</span><span class="en">How we work</span></span><h2><span class="nl">Van kennismaking tot overdracht</span><span class="en">From first meeting to handover</span></h2><span class="bar"></span><p class="lead"><span class="nl">Elk goed project begint bij uw organisatie. Wij werken gestructureerd en open, met praktische en meetbare resultaten. Van het eerste gesprek tot de overdracht werken we nauw samen met uw team.</span><span class="en">Every good project starts with your organisation. We work in a structured and open way, with practical and measurable results. From the first conversation to the handover we work closely with your team.</span></p></div><div class="a-steps"><div class="a-step"><span class="num"><span class="nl">STAP</span><span class="en">STEP</span> 01</span><h3><span class="nl">Kennismaken en luisteren</span><span class="en">Meet and listen</span></h3><p><span class="nl">We bespreken uw organisatie, de huidige uitdagingen en de gewenste resultaten. We kijken naar eerdere initiatieven en stellen de juiste vragen, ook de kritische, om de echte risico's en kansen in beeld te brengen.</span><span class="en">We discuss your organisation, current challenges and desired outcomes. We review previous initiatives and ask the right questions, including the critical ones, to reveal the real risks and opportunities.</span></p></div><div class="a-step"><span class="num"><span class="nl">STAP</span><span class="en">STEP</span> 02</span><h3><span class="nl">Analyseren en beoordelen</span><span class="en">Analyse and assess</span></h3><p><span class="nl">We brengen uw Microsoft-omgeving, uw beveiligingsniveau en uw processen in kaart. Zo vinden we de knelpunten en verbeterkansen en ontstaat een helder vertrekpunt.</span><span class="en">We map your Microsoft environment, your security level and your processes. This shows the bottlenecks and opportunities and gives a clear starting point.</span></p></div><div class="a-step"><span class="num"><span class="nl">STAP</span><span class="en">STEP</span> 03</span><h3><span class="nl">Ontwerpen en implementeren</span><span class="en">Design and implement</span></h3><p><span class="nl">Samen bepalen we de aanpak. Of het nu gaat om Zero Trust, Microsoft Defender, Intune of Entra ID: wij ontwerpen en implementeren volgens de best practices van Microsoft, met zo min mogelijk hinder voor uw dagelijkse werk.</span><span class="en">Together we decide on the approach. Whether it concerns Zero Trust, Microsoft Defender, Intune or Entra ID: we design and implement following Microsoft best practices, with as little disruption to your daily work as possible.</span></p></div><div class="a-step"><span class="num"><span class="nl">STAP</span><span class="en">STEP</span> 04</span><h3><span class="nl">Overdragen en optimaliseren</span><span class="en">Hand over and optimise</span></h3><p><span class="nl">Na de implementatie leveren we heldere documentatie, dragen we kennis over en controleren we of alles werkt zoals verwacht. Uw organisatie kan zelfstandig verder, en wij blijven beschikbaar voor optimalisatie en ondersteuning.</span><span class="en">After implementation we deliver clear documentation, transfer knowledge and check that everything works as expected. Your organisation can carry on independently, and we remain available for optimisation and support.</span></p></div></div><div class="center"><span class="result"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg><span><span class="nl"><strong>Resultaat:</strong> een veilige, goed gedocumenteerde Microsoft-omgeving die uw organisatie zelf kan beheren.</span><span class="en"><strong>The result:</strong> a secure, well-documented Microsoft environment that your organisation can manage itself.</span></span></span></div></div></section>
+<section id="projecten" class="sec mint"><div class="wrap a-two"><div><div class="shead"><span class="cap"><span class="nl">Geselecteerde opdrachten</span><span class="en">Selected engagements</span></span><h2><span class="nl">Bewezen resultaten</span><span class="en">Proven results</span></h2><span class="bar"></span><p class="lead"><span class="nl">Een greep uit recente opdrachten, zonder klantnamen.</span><span class="en">A selection of recent engagements, without client names.</span></p></div><a class="btn btn-ghost" href="cv.html"><span class="nl">Bekijk het volledige cv</span><span class="en">View the full CV</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a></div><div class="a-list"><div><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><span class="nl">Internationale zoetwarenfabrikant (45.000+ medewerkers)</span><span class="en">International confectionery manufacturer (45,000+ employees)</span><br><span class="k"><span class="nl">Microsoft Defender, Intune, Entra ID en Zero Trust</span><span class="en">Microsoft Defender, Intune, Entra ID and Zero Trust</span></span></span></div><div><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><span class="nl">Landelijke onderwijsorganisatie</span><span class="en">National education organisation</span><br><span class="k"><span class="nl">Intune en Defender for Endpoint</span><span class="en">Intune and Defender for Endpoint</span></span></span></div><div><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><span class="nl">Facilitaire dienstverlener</span><span class="en">Facility services provider</span><br><span class="k"><span class="nl">Microsoft Defender, Intune en Identity Security</span><span class="en">Microsoft Defender, Intune and Identity Security</span></span></span></div><div><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><span class="nl">IT-dienstverlener (managed services)</span><span class="en">IT managed services provider</span><br><span class="k"><span class="nl">Implementatie van het Microsoft Security Platform</span><span class="en">Implementation of the Microsoft Security Platform</span></span></span></div><div><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><span class="nl">Executive-search- en consultancyorganisatie</span><span class="en">Executive search and consultancy organisation</span><br><span class="k"><span class="nl">Endpoint- en Identity Security</span><span class="en">Endpoint and Identity Security</span></span></span></div></div></div></section>
+<section id="tools" class="sec"><div class="blob" style="width:480px;height:480px;right:-180px;bottom:-240px;background:var(--blobA)"></div><div class="wrap a-two"><div><div class="shead"><span class="cap">Tools</span><h2><span class="nl">Gratis tools van Limon-IT</span><span class="en">Free tools by Limon-IT</span></h2><span class="bar"></span><p class="lead"><span class="nl">Naast onze dienstverlening maken wij eigen, gratis apps voor iedereen die een Microsoft 365-omgeving beheert of beveiligt. Ze draaien in uw browser.</span><span class="en">Alongside our services we build our own free apps for anyone who manages or secures a Microsoft 365 environment. They run in your browser.</span></p></div><a class="btn btn-ghost" href="tools.html"><span class="nl">Bekijk al onze gratis tools</span><span class="en">See all our free tools</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a></div><article class="a-card big"><div class="a-head"><span class="ring ring-l"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></span><div><span class="a-tag">Incident response</span><h3>M365 Triage</h3></div></div><p><span class="nl">Vermoedt u een gehackte mailbox of een overgenomen account? M365 Triage onderzoekt vanuit uw browser de aanmeldgeschiedenis, de audit trail, inboxregels en misbruik van OAuth-apps. De app rangschikt de bevindingen op ernst en geeft concrete acties. U exporteert de resultaten als CSV, JSON of PDF.</span><span class="en">Suspect a hacked mailbox or a compromised account? M365 Triage investigates sign-in history, the audit trail, inbox rules and OAuth app abuse from your browser. The app ranks the findings by severity and gives concrete actions. You export the results as CSV, JSON or PDF.</span></p><div class="a-cta" style="margin-top:8px"><a class="btn btn-primary" href="https://triage.limon-it.nl/" target="_blank" rel="noopener">Open M365 Triage <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-ghost" href="https://triage.limon-it.nl/?demo=1" target="_blank" rel="noopener"><span class="nl">Bekijk de demo</span><span class="en">View the demo</span></a></div></article></div></section>
+<section id="partners" class="sec alt"><div class="dots" aria-hidden="true" style="left:40px;bottom:48px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap"><div class="shead"><span class="cap"><span class="nl">Samenwerkende partners</span><span class="en">Collaboration partners</span></span><h2><span class="nl">Samen sterker</span><span class="en">Stronger together</span></h2><span class="bar"></span><p class="lead"><span class="nl">Door onze kennis te bundelen ondersteunen wij organisaties volledig: van een moderne, productieve werkplek tot geavanceerde beveiliging binnen Microsoft 365. Voor onze gezamenlijke klanten betekent dit één aanpak, korte lijnen en een team van specialisten.</span><span class="en">By combining our knowledge we support organisations end to end: from a modern, productive workplace to advanced security within Microsoft 365. For our joint customers this means one approach, short lines of communication and a team of specialists.</span></p></div><div class="a-grid"><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><h3 style="margin-top:6px">CloudFellows</h3><p><span class="nl">CloudFellows levert onze baselines onder eigen naam aan haar klanten. Limon-IT ontwikkelt en onderhoudt de baselines.</span><span class="en">CloudFellows delivers our baselines to its customers under its own name. Limon-IT develops and maintains the baselines.</span></p><a class="a-more" href="https://www.cloudfellows.nl" target="_blank" rel="noopener">www.cloudfellows.nl →</a></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span><h3 style="margin-top:6px">Senior IT Consultancy</h3><p><span class="nl">Senior IT Consultancy ontwerpt, implementeert en beheert moderne werkplekken en Microsoft 365-omgevingen. Limon-IT voegt daar diepgaande kennis van Microsoft Security, Zero Trust en digitale weerbaarheid aan toe.</span><span class="en">Senior IT Consultancy designs, implements and manages modern workplaces and Microsoft 365 environments. Limon-IT adds in-depth expertise in Microsoft Security, Zero Trust and digital resilience.</span></p><a class="a-more" href="https://senioritconsultancy.nl/" target="_blank" rel="noopener">senioritconsultancy.nl →</a></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/></svg></span><h3 style="margin-top:6px">Dovilo</h3><p><span class="nl">Voor hybride cloudoplossingen en regulier beheer werken wij samen met Dovilo.</span><span class="en">For hybrid cloud solutions and day-to-day management we work with Dovilo.</span></p><a class="a-more" href="https://www.dovilo.eu" target="_blank" rel="noopener">www.dovilo.eu →</a></article><article class="a-card"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/> <circle cx="10" cy="8" r="5"/> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span><h3 style="margin-top:6px"><span class="nl">Zzp-netwerk</span><span class="en">Freelance network</span></h3><p><span class="nl">Om aan de groeiende vraag naar Microsoft Cloud-specialisten te voldoen, werken wij samen met een vaste groep zzp'ers.</span><span class="en">To meet the growing demand for Microsoft Cloud specialists, we work with a regular group of freelancers.</span></p></article></div></div></section>
+<section id="over-ons" class="sec"><div class="wrap a-two"><div><div class="shead"><span class="cap"><span class="nl">Over ons</span><span class="en">About us</span></span><h2><span class="nl">Over Limon-IT</span><span class="en">About Limon-IT</span></h2><span class="bar"></span></div><p class="a-p"><span class="nl">Limon-IT bestaat sinds 2013 en richt zich sinds 2020 volledig op de Microsoft Cloud (Azure) en de Microsoft Security-stack. Wij richten ons op Microsoft 365 Security, Zero Trust en Identity- en Endpoint Security. Zo helpen wij organisaties hun digitale weerbaarheid te vergroten, met praktische oplossingen die lang meegaan.</span><span class="en">Limon-IT was founded in 2013 and has focused fully on the Microsoft Cloud (Azure) and the Microsoft Security stack since 2020. With a strong focus on Microsoft 365 Security, Zero Trust and Identity and Endpoint Security, we help organisations strengthen their digital resilience with practical, lasting solutions.</span></p><p class="a-p"><span class="nl">Mihai Monte heeft Limon-IT opgericht en leidt het bedrijf. Hij is Microsoft Security Consultant met ruime ervaring in het ontwerpen, implementeren en optimaliseren van Microsoft-beveiligingsoplossingen.</span><span class="en">Mihai Monte founded and leads Limon-IT. He is a Microsoft Security Consultant with extensive experience in designing, implementing and optimising Microsoft security solutions.</span></p><p class="quote"><span class="nl">Persoonlijk waar het kan, schaalbaar waar het moet.</span><span class="en">Personal where possible, scalable where needed.</span></p></div><div class="a-col"><article class="a-card a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span><div><h3><span class="nl">Eén vast aanspreekpunt</span><span class="en">One dedicated point of contact</span></h3><p><span class="nl">Omdat wij als zelfstandig specialist werken, heeft u één vast aanspreekpunt, korte lijnen en persoonlijke betrokkenheid gedurende het hele traject.</span><span class="en">Because we work as an independent specialist, you have one dedicated point of contact, short lines of communication and personal involvement throughout the engagement.</span></p></div></article><article class="a-card a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/> <path d="m21 3 1 11h-2"/> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/> <path d="M3 4h8"/></svg></span><div><h3><span class="nl">Netwerk van partners</span><span class="en">Network of partners</span></h3><p><span class="nl">Voor specialistische vragen en grotere projecten werken wij samen met een zorgvuldig gekozen netwerk van ervaren partners.</span><span class="en">For specialist questions and larger projects we work with a carefully selected network of experienced partners.</span></p></div></article><article class="a-card a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/> <path d="m9 14 2 2 4-4"/></svg></span><div><h3><span class="nl">Kwaliteit zonder concessies</span><span class="en">Quality without compromise</span></h3><p><span class="nl">Zo ondersteunen wij organisaties van elke omvang, zonder in te leveren op kwaliteit, flexibiliteit of persoonlijke aandacht.</span><span class="en">This lets us support organisations of any size, without compromising on quality, flexibility or personal attention.</span></p></div></article><a class="btn btn-ghost" href="https://www.linkedin.com/in/mmonte/" target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg><span class="nl">Volg Mihai Monte op LinkedIn</span><span class="en">Follow Mihai Monte on LinkedIn</span></a></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="band"><div class="blob" style="width:340px;height:340px;right:-80px;top:-120px;background:rgba(217,169,42,.14)"></div><div style="position:relative"><span class="cap"><span class="nl">Gratis security-scan</span><span class="en">Free security scan</span></span><h2><span class="nl">Weet u hoe veilig uw Microsoft 365-tenant echt is?</span><span class="en">Do you know how secure your Microsoft 365 tenant really is?</span></h2><p><span class="nl">Plan nu uw gratis security-scan. Binnen één werkdag weet u waar u staat, in begrijpelijke taal.</span><span class="en">Book your free security scan now. Within one business day you will know where you stand, in plain language.</span></p></div><a class="btn btn-primary" href="#contact" data-subject="0" style="position:relative"><span class="nl">Gratis security-scan aanvragen</span><span class="en">Request a free security scan</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></a></div></div></section>
+<section id="contact" class="sec mint"><div class="wrap"><div class="shead"><span class="cap">Contact</span><h2><span class="nl">We denken graag met u mee</span><span class="en">We are happy to help</span></h2><span class="bar"></span></div><div class="a-two"><article class="a-card big"><h3><span class="nl">Stuur ons een bericht</span><span class="en">Send us a message</span></h3><p><span class="nl">Vragen over onze diensten, onze werkwijze of wat Limon-IT voor uw organisatie kan doen? Vul het formulier in, dan reageren we snel.</span><span class="en">Questions about our services, our approach or what Limon-IT can do for your organisation? Fill in the form and we will get back to you shortly.</span></p><form id="contact-form" class="a-form"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><div class="row2"><div><label for="cf-name"><span class="nl">Naam</span><span class="en">Name</span></label><input id="cf-name" type="text" name="name" required autocomplete="name"></div><div><label for="cf-email"><span class="nl">E-mail</span><span class="en">Email</span></label><input id="cf-email" type="email" name="email" required autocomplete="email"></div></div><div><label for="cf-subject"><span class="nl">Onderwerp</span><span class="en">Subject</span></label><select id="cf-subject" name="subject" required><option data-nl="Gratis security-scan" data-en="Free security scan">Gratis security-scan</option><option data-nl="Security Assessment" data-en="Security Assessment">Security Assessment</option><option data-nl="Algemene vraag" data-en="General question">Algemene vraag</option></select></div><div><label for="cf-message"><span class="nl">Bericht</span><span class="en">Message</span></label><textarea id="cf-message" name="message" required></textarea></div><button type="submit" class="btn btn-primary"><span class="nl">Verstuur bericht</span><span class="en">Send message</span> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></button><p class="form-status" id="form-status" role="status"></p></form><div class="form-success" id="form-success" role="status"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h4><span class="nl">Uw bericht is verzonden.</span><span class="en">Your message has been sent.</span></h4><p><span class="nl">Bedankt voor uw bericht. We nemen snel contact met u op.</span><span class="en">Thank you for reaching out. We will get back to you shortly.</span></p></div></article><div class="a-col"><article class="a-card"><h3>Direct contact</h3><div class="a-contact"><div class="a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span><div><span class="a-tag"><span class="nl">Telefoon</span><span class="en">Phone</span></span><div class="v"><a href="tel:+31612447920">+31 6 12447920</a></div></div></div><div class="a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/> <circle cx="12" cy="10" r="3"/></svg></span><div><span class="a-tag"><span class="nl">Locatie</span><span class="en">Location</span></span><div class="v"><span class="nl">Zoetermeer, Nederland</span><span class="en">Zoetermeer, the Netherlands</span></div></div></div><div class="a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16H8"/> <path d="M14 8H8"/> <path d="M16 12H8"/> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span><div><span class="a-tag"><span class="nl">Btw-nummer</span><span class="en">VAT number</span></span><div class="v">NL004839162B33</div></div></div><div class="a-mini"><span class="ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/> <path d="M10 8h4"/> <path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg></span><div><span class="a-tag"><span class="nl">KvK-nummer</span><span class="en">Chamber of Commerce</span></span><div class="v">90758501</div></div></div></div></article><article class="a-card"><h3>Privacy</h3><p><span class="nl">We gaan zorgvuldig met uw gegevens om. We gebruiken de gegevens uit het contactformulier alleen om uw bericht te beantwoorden. Deze website plaatst geen trackingcookies.</span><span class="en">We handle your data with care. We only use the data from the contact form to answer your message. This website does not set tracking cookies.</span></p><a class="a-more" href="privacy.html"><span class="nl">Lees onze privacyverklaring</span><span class="en">Read our privacy statement</span> →</a></article></div></div></div></section>
   </main>
 
   <!-- ============ Footer ============ -->
   <footer>
     <div class="container foot">
       <a href="#top" class="brand" aria-label="Limon-IT home">
-        <img class="icon-dark" src="assets/logo-mark-dark.svg?v=10" alt="">
-        <img class="icon-light" src="assets/logo-mark-light.svg?v=10" alt="">
-        <span class="wordmark">Limon-<b>IT</b></span>
+        <img class="icon-light" src="assets/logo-limon-it-light.svg?v=20" alt="Limon-IT" width="142" height="40">
+        <img class="icon-dark" src="assets/logo-limon-it-dark.svg?v=20" alt="Limon-IT" width="142" height="40">
       </a>
       <div>
-        <span class="nl">Uw Microsoft Cloud Security Specialist, vanuit Zoetermeer voor heel Nederland.</span>
+        <span class="nl">Uw specialist in Microsoft Cloud Security, vanuit Zoetermeer voor heel Nederland.</span>
         <span class="en">Your Microsoft Cloud Security specialist, based in Zoetermeer, serving all of the Netherlands.</span>
       </div>
       <div>© <span id="year"></span> Limon-IT · <a class="foot-link" href="privacy.html"><span class="nl">Privacyverklaring</span><span class="en">Privacy statement</span></a></div>
@@ -873,17 +269,17 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mqLight = window.matchMedia('(prefers-color-scheme: light)');
     const THEMES = [
-      { id: 'auto',  ico: '🌗', label: 'Auto (follows your device)' },
-      { id: 'light', ico: '☀️', label: 'Light' },
-      { id: 'dark',  ico: '🌙', label: 'Dark' },
+      { id: 'auto',  ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/> <path d="M16 12a4 4 0 0 0-4-4"/> <path d="m19 5-1.256 1.256"/> <path d="M20 12h2"/></svg>', label: 'Auto (follows your device)' },
+      { id: 'light', ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/> <path d="M12 2v2"/> <path d="M12 20v2"/> <path d="m4.93 4.93 1.41 1.41"/> <path d="m17.66 17.66 1.41 1.41"/> <path d="M2 12h2"/> <path d="M20 12h2"/> <path d="m6.34 17.66-1.41 1.41"/> <path d="m19.07 4.93-1.41 1.41"/></svg>', label: 'Light' },
+      { id: 'dark',  ico: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>', label: 'Dark' },
     ];
     function applyTheme(id){
       const t = THEMES.find(x => x.id === id) || THEMES[0];
       const resolved = t.id === 'auto' ? (mqLight.matches ? 'light' : 'dark') : t.id;
       root.setAttribute('data-theme', resolved);
-      themeBtn.textContent = t.ico;
+      themeBtn.innerHTML = t.ico;
       themeBtn.title = `Theme: ${t.label} — click to change`;
-      themeMeta.setAttribute('content', resolved === 'dark' ? '#12331f' : '#ffffff');
+      themeMeta.setAttribute('content', resolved === 'dark' ? '#0E1A12' : '#ffffff');
       try { localStorage.setItem('limon-theme', t.id); localStorage.removeItem('theme'); } catch { /* private mode */ }
       return t.id;
     }
@@ -988,6 +384,11 @@
       }
       btn.disabled = false;
     });
+
+    // ---------- Knoppen die een onderwerp in het formulier kiezen ----------
+    document.querySelectorAll('a[data-subject]').forEach(a => a.addEventListener('click', () => {
+      document.getElementById('cf-subject').selectedIndex = +a.dataset.subject;
+    }));
 
     // ---------- Year ----------
     document.getElementById('year').textContent = new Date().getFullYear();
